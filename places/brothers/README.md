@@ -1,0 +1,18 @@
+# Brothers Marketplace · Kendall Square
+
+The shop at 1 Broadway faces the bend into Main Street. The city's survey mesh still owns the office tower, neighboring businesses and distant silhouette. Two cuts in its ground floor meet at the corner. The short east wall and longer angled west wall share the same datum, inside and out.
+
+## Visual references
+
+Viewed December 25, 2026. These links are for comparison. Street View may change its default panorama.
+
+- [Google Maps satellite view](https://www.google.com/maps/@?api=1&map_action=map&center=42.36256%2C-71.08344&zoom=20&basemap=satellite) and [City of Cambridge design review, December 7, 2017, page 7](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp302_303_mit/sp302_design_review_20171207.pdf#page=7) for the bend in the footprint and relative proportions. The drawing is a proposal.
+- August 2026 Google Street View from [the entrance](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.3622247%2C-71.0833556&heading=359.42&pitch=10.78&fov=75), [the bike docks](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.3621841%2C-71.0831055&heading=337.11&pitch=1.55&fov=75) and [the west](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.3622509%2C-71.0834624&heading=35.56&pitch=10.36&fov=75) for the entrance, metal fins, window lettering, black umbrellas and planters.
+- [Commodore Builders project gallery](https://commodorebuilders.com/portfolio/retail-hospitality/roche-bros-brothers-marketplace/) and [shop photos](https://www.google.com/maps/search/?api=1&query=Brothers+Marketplace+One+Broadway+Cambridge+MA) for the Cambridge wall illustration, displays, service counters, exposed ducts, lights and seating.
+- [Grocery Dive, November 15, 2019](https://www.grocerydive.com/news/inside-the-store-brothers-marketplace/567372/) for the mix of departments and nine self-checkouts.
+
+## Scope and credits
+
+This is an independent game interpretation. Room dimensions, fixtures and the layout behind displays are estimates. The back of house is closed. People, products, prices and transactions in the game are fictional.
+
+The models, lettering and illustrations are drawn procedurally for this project. No reference photos, map images, tiles or third-party models are bundled or fetched at runtime. Source code uses the repository's [MIT license](../../LICENSE). The existing map, game assets and third-party names and marks remain subject to the [project notices](../../NOTICE.md). No affiliation or endorsement is implied.

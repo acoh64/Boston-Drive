@@ -62,6 +62,8 @@ import {aquarium,aquariumLot,centralWharf} from './aquarium/index.js'
 import {manray,manrayLot,buildManray} from './manray/index.js'
 import {sojuba,sojubaLot,buildSojuba} from './sojuba/index.js'
 import {phoenix,phoenixLot,buildPhoenix} from './phoenix/index.js'
+import {brothersLot} from './brothers/plan.js'
+import {brothersFront} from './brothers/front.js'
 import {houseAudio} from './sounds.js'
 import {directory,venueHUD} from './visits.js'
 
@@ -90,6 +92,7 @@ export function prepareRooms(data,stores,blocks,g){
  if(g?.desktop)sojubaLot(data,stores,blocks,g)
  if(g?.desktop)manrayLot(data,stores,blocks,g)
  if(g?.desktop)westStreet(data,stores,blocks,g)
+ if(g?.desktop)brothersLot(data,stores,blocks,g)
 }
 export const venues=[{...central,model:tastyInside,tag:'Burgers, shakes & pool'},
  {...harBurger,model:jfkRoom,tag:'Downstairs pool & shakes'},
@@ -174,6 +177,7 @@ export function* venueSteps(scene,g,mat,audio,show,toast,clear,listen){
  if(g.desktop)buildManray(scene,g,mat)
  yield 0.96
  if(g.desktop)brattleBuilding(scene,g,mat)
+ if(g.desktop)brothersFront(scene,g,mat)
  function get(plan){
   if(live.has(plan))return live.get(plan)
   const group=new T.Group()
