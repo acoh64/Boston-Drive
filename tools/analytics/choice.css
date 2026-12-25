@@ -1,0 +1,47 @@
+:host{
+  --ink:#091b30;--gold:#ffcb4d;--cream:#fff4db;
+  display:block;color:var(--cream);font:500 15px/1.34 Barlow,system-ui,sans-serif;
+  letter-spacing:normal;text-transform:none;text-align:left;touch-action:pan-y
+}
+:host(.bd-popup){
+  position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));
+  width:min(318px,calc(100vw - 36px));z-index:98;pointer-events:auto
+}
+:host(:not(.bd-popup)){color:inherit;font-weight:500}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,a{font:700 14px/1.2 Barlow,system-ui,sans-serif;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+button{background:none;border:0;cursor:pointer;padding:0;min-height:32px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #59cdff;outline-offset:3px}
+.toggle,.flag{color:inherit;text-align:left}
+.flag{color:#ffcf69}
+.toggles,.issues{display:flex;flex-wrap:wrap;gap:6px 18px}
+.toggles{margin-bottom:.35rem}
+.issues{gap:7px}
+.issues button{padding:7px 10px;text-decoration:none;color:#fff3db;border:1px solid #718497;background:#193653;border-radius:6px}
+.issues button:hover{border-color:#ffcb4d}
+.issues button:disabled{opacity:.52;cursor:default}
+.result:not(:empty){margin:12px 0 2px;color:#ffdb78}
+section{color:var(--cream);background:#0b2139;border:1px solid #425771;border-radius:13px;padding:15px 16px 10px;max-width:420px;line-height:1.35;white-space:normal}
+:host(.bd-popup) section{box-shadow:0 8px 26px #03122455;overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - 42px)}
+h2{font:700 17px/1.1 Barlow,system-ui,sans-serif;margin:0 0 6px}
+p{color:#dce6f1;margin:0 0 11px}
+.actions,.links{display:flex;gap:9px;align-items:center}
+.actions button{flex:1;border:1px solid #738698;background:#1c3854;border-radius:7px;color:var(--cream);min-height:37px;text-decoration:none}
+.actions button:hover{border-color:var(--gold);color:var(--gold)}
+.links{justify-content:space-between;font-size:12px;color:#bcd0e0;margin-top:4px}
+.more,.links span{font-size:12px}
+#details{padding:10px 0;border-top:1px solid #425771}
+@media(max-width:1120px) and (min-width:731px){:host(.bd-game){bottom:auto;top:16px;width:min(298px,30vw)}}
+@media(max-width:730px){
+  :host(.bd-popup){width:min(320px,calc(100vw - 24px));left:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+  :host(.bd-game){left:50%;transform:translateX(-50%);bottom:26%}
+  :host(.bd-game) section{max-height:70dvh}
+  section{padding:12px 14px 8px}
+  .actions button{min-height:40px}
+}
+@media(max-height:520px){
+  :host(.bd-game){left:10px;top:auto;transform:none;bottom:10px;width:min(286px,43vw)}
+  :host(.bd-game) section{max-height:calc(100dvh - 28px)}
+  .links span{display:none}
+}

@@ -1,0 +1,27 @@
+name: Report a game bug
+description: Help reproduce a freeze, visual glitch, or gameplay problem.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the mode and public in-game location. Please leave out personal details and private addresses.
+      placeholder: Start at Charles/MGH, get out of the car, then walk toward the river.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone, or Chrome on a Windows PC
+  - type: textarea
+    id: additional
+    attributes:
+      label: Other clues
+      description: Include the weather, time of day, or a cropped screenshot if useful. Never post cookies, account details, or private logs.

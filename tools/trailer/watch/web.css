@@ -1,0 +1,29 @@
+/* The credits and the links back into the running game belong to the
+   public player. The offline comparison has its own controls instead. */
+#sources{padding:0 0 26px;scroll-margin-top:16px}
+#screen{scroll-margin-top:16px}
+#sources ol{margin:0 0 16px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+#sources li{border-top:1px solid var(--line)}
+#sources li a{border-radius:0;display:grid;grid-template-columns:minmax(90px,27%) 1fr 18px;align-items:start;gap:16px;padding:20px 0}
+#sources img{width:100%;height:auto;border-radius:6px}
+#sources a strong{display:block;font-size:18px;line-height:1.16}
+#sources a span{display:block;color:var(--gold);font-weight:500;font-size:14px;margin:5px 0 7px}
+#sources a svg{width:17px;transform:rotate(-45deg);color:var(--gold)}
+#sources p{font-size:14px;line-height:1.45;color:#b7c7d9}
+#sources>p{max-width:92ch}
+#sources .section-head{margin-top:0}
+footer a:last-child{color:var(--gold)}
+#screen:has(#phone:not([hidden])){background:radial-gradient(ellipse,#1c3042,#050b12)}
+@media(max-width:970px){
+ #sources ol{grid-template-columns:1fr}
+ #sources li a{grid-template-columns:minmax(84px,22%) 1fr 18px}
+}
+@media(max-width:690px){
+ #sources li a{gap:10px;grid-template-columns:minmax(68px,22%) 1fr}
+ #sources a strong{font-size:16px}
+ #sources a span{font-size:13px}
+ #sources li svg{display:none}
+ #sources .section-head{flex-wrap:wrap;gap:9px}
+ #sources h2{font-size:29px}
+ #screen:has(#phone:not([hidden])){aspect-ratio:9/16;width:auto;margin:auto;max-width:100%;max-height:73svh}
+}

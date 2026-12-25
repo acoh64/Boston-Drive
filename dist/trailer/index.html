@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Watch the Boston Drive trailer and jump from a scene straight into the game.">
+       <meta property="og:title" content="Boston Drive · Watch the trailer">
+       <meta property="og:image" content="https://acoh64.github.io/Boston-Drive/trailer/cover.jpg">
+       <meta property="og:description" content="From two lanterns at Old North Church to two headlights on Charles Street.">
+<title>Boston Drive · Signals VI</title>
+<link rel="icon" type="image/svg+xml" href="../drive.svg">
+<style>@font-face{font-family:Pennant;src:url(../pennant.woff2);font-display:swap}
+@font-face{font-family:Barlow;src:url(../barlow-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(../barlow-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Race;src:url(../barlow-condensed-latin-800-italic.woff2)}
+:root{color-scheme:dark;--gold:#ffcb48;--white:#fffdf5;--ink:#0b121d;--card:#142131;--line:#2a394b;--muted:#aab9cb;font:500 16px/1.4 Barlow,sans-serif;color:var(--white);background:var(--ink)}
+*{box-sizing:border-box}
+body{max-width:1264px;padding:0 clamp(18px,3.5vw,48px);margin:auto}
+[hidden]{display:none!important}
+a,button{color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:6px;background:none;padding:0}
+button{-webkit-appearance:none;appearance:none}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #9bd7ff;outline-offset:3px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal 38px/.98 Pennant,Race,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.title h2{color:var(--white);text-shadow:0 .044em #a33727}
+h1 img{display:block;width:min(7.1em,48vw);height:auto}
+h2 span{color:var(--gold)}
+header,footer,.tools,.title,.section-head,.places{display:flex;align-items:center}
+header{min-height:88px;gap:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.version{padding-left:20px;border-left:1px solid var(--line);color:var(--muted);font-size:14px;margin-right:auto}
+.version b{color:#eaf1f8;margin-left:4px}
+.zip,.tools,.section-head a,footer{font-size:14px;color:#ccd8e6}
+a:hover,button:hover{color:var(--gold)}
+.start,#start span{background:var(--gold);color:var(--ink)}
+.start{padding:11px 19px;gap:19px}
+.start:hover,#start:hover span{background:#ffe095;color:#071018}
+.hero{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(328px,1fr);gap:clamp(22px,2.6vw,36px)}
+#screen{position:relative;width:100%;aspect-ratio:16/9;background:#04080f;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0003}
+video,#start{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+video::cue{font-family:Barlow,sans-serif}
+#start{background:linear-gradient(transparent 66%,#050d1a66);display:flex;align-items:end;justify-content:flex-end;padding:4%}
+#start:focus-visible{outline-offset:-5px}
+#start span{display:flex;align-items:center;gap:9px;padding:12px 19px;border-radius:7px;box-shadow:0 3px 20px #0006}
+#start svg{width:19px;height:19px;fill:currentColor;stroke:none}
+#error{position:absolute;left:3%;right:3%;bottom:2%;padding:10px 15px;border-radius:6px;background:#050912e6;font-weight:700}
+.tools{gap:20px;padding:14px 0 1px}
+.modes{margin-right:auto;display:flex;background:#060b13;padding:4px;border-radius:9px;gap:2px}
+.modes button{height:33px;padding:0 11px;gap:7px}
+.modes i{width:17px;height:11px;border:1.7px solid;border-radius:2px}
+.modes button+button i{width:10px;height:16px}
+.modes span{font-size:12px;opacity:.82}
+.modes [aria-pressed=true]{color:#fff;background:#24354a}
+.modes [aria-pressed=true] i{color:var(--gold)}
+#cc{height:26px;min-width:32px;border:1.5px solid;letter-spacing:.04em;font-size:14px;border-radius:4px}
+#cc[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+aside{display:flex;flex-direction:column}
+.title,.section-head{justify-content:space-between;gap:14px;align-items:baseline}
+.title{margin:4px 0 13px}
+.title h2{font-size:clamp(35px,3.15vw,44px)}
+small,.places strong{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+#chapters{display:grid;grid-template-rows:repeat(8,1fr);flex:1;gap:5px}
+.cue{width:100%;padding:4px 10px;gap:12px;justify-content:start;text-align:left;position:relative;border-radius:8px;line-height:1.22}
+.cue img{width:clamp(64px,6.45vw,86px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.cue time{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500;font-size:14px}
+.cue[aria-current=true],.cue:hover{background:var(--card)}
+.cue[aria-current=true]:before{content:"";width:3px;position:absolute;left:0;top:16%;bottom:16%;background:var(--gold);border-radius:5px}
+.cue[aria-current=true] time,.cue[aria-current=true] span{color:var(--gold)}
+.section-head{margin:30px 0 18px;border-top:1px solid var(--line);padding-top:28px}
+.section-head a,.section-head svg{color:var(--gold)}
+.section-head a:hover{color:white}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.scene{display:block;background:var(--card);border-radius:10px;overflow:hidden;position:relative}
+.scene:hover{box-shadow:0 0 0 2px var(--gold)}
+.scene img{display:block;width:100%;height:auto;aspect-ratio:1.96;object-fit:cover;object-position:center 55%}
+.scene div{position:relative;padding:17px 19px 20px}
+.scene small{color:var(--gold)}
+h3{font-size:clamp(19px,1.9vw,24px);line-height:1.15;margin:7px 24px 10px 0}
+p{font-size:15px;color:#c3d0dd;font-weight:500;line-height:1.6}
+kbd{font:700 13px Barlow,sans-serif;border-radius:4px;padding:1px 5px;background:#26374a;color:white;border-bottom:1px solid #72839b}
+.scene svg{position:absolute;right:18px;top:48px;color:var(--gold)}
+.places{gap:32px;padding:25px 0;flex-wrap:wrap}
+.places+.places{border-top:1px solid var(--line)}
+.places a{gap:7px}
+.places strong{color:var(--gold)}
+.places span{color:var(--muted);font-size:14px;font-weight:500}
+footer{color:var(--muted);border-top:1px solid var(--line);gap:22px;flex-wrap:wrap;padding:22px 0 30px}
+footer b{margin:0 4px}
+footer span{margin-right:auto}
+@media(min-width:691px){.mobile-zip{display:none}}
+@media(max-width:1060px){
+ .hero{grid-template-columns:minmax(0,1.85fr) minmax(295px,1fr)}
+ #chapters{gap:3px}.cue{padding:2px 8px;gap:10px;font-size:15px}.cue img{width:60px}.title{margin:0 0 10px}.title h2{font-size:38px}
+ .places{gap:14px}.places a{font-size:15px}.tiles{gap:14px}.scene div{padding:14px}.scene svg{top:42px;right:12px}
+}
+@media(max-width:900px){
+ h1{font-size:31px}header{gap:14px;min-height:75px;margin-bottom:20px}.version{border:0;padding:0}.hero{display:block}
+ aside{margin-top:24px}.title h2{font-size:32px}#chapters{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;gap:7px}
+ .cue{flex-direction:column;align-items:start;gap:6px;padding:7px 9px}.cue time{margin:auto 0 0}.cue img{width:100%}.cue[aria-current=true]:before{top:5%;bottom:5%}
+ .places strong{width:100%}.places{gap:12px 24px}.places a{display:block}.places span{display:block}
+ .scene img{aspect-ratio:1.55}.scene svg{display:none}h3{margin-right:0}
+}
+@media(max-width:690px){
+ h1{font-size:31px}.version,.zip{display:none}.start{margin-left:auto;gap:8px;font-size:15px;padding:10px 14px}
+ #start{padding:15px}#start span{font-size:14px;padding:9px 12px;gap:5px}
+ .tools{gap:13px}.modes button{font-size:13px;padding:0 7px;gap:5px}#save span{display:none}
+ .tiles{grid-template-columns:1fr}.scene img{aspect-ratio:2.05}.scene svg{display:block}.scene div{padding:16px}h3{margin-right:25px;font-size:22px}
+ .section-head{padding-top:22px;margin:20px 0 15px}.section-head h2{font-size:31px}
+ #chapters{display:grid;grid-template-columns:1fr;gap:2px}.cue{flex-direction:row;gap:12px;align-items:center}.cue img{width:75px}.cue time{margin:auto 0 auto auto}.cue[aria-current=true]:before{top:15%;bottom:15%}
+ #screen:has(#phone:not([hidden])){aspect-ratio:4/5;max-height:70vh}
+ .places a{display:flex;width:100%;justify-content:space-between}
+ footer{gap:10px 18px;font-size:13px}footer span{width:100%}
+}
+@media(max-width:435px){.modes span{display:none}.section-head a{font-size:13px}.section-head svg{width:16px}}
+@media(max-width:365px){.modes i,.start svg{display:none}h1{font-size:28px}.tools{gap:10px}}
+.playpoint{margin-right:auto;text-align:center;font-size:14px;line-height:1.22}
+#tip{color:var(--muted)}
+#here{color:var(--gold);gap:4px}
+#here svg{transform:rotate(-45deg);width:17px}
+#here:hover{text-decoration:underline}
+@media(min-width:901px) and (max-width:1070px){.tools{gap:10px}.modes button{padding:0 8px}.modes span{display:none}#save span{display:none}}
+@media(max-width:690px){.tools{flex-wrap:wrap;row-gap:9px}.playpoint{order:5;flex:0 0 100%}#here{padding:6px}}
+@media(min-width:1071px) and (max-width:1130px){.tools{gap:10px}.modes button{padding:0 7px}.playpoint{font-size:13px}}
+.review{color:var(--gold);font-size:14px;gap:5px;white-space:nowrap}
+.review:hover{color:white}
+.review svg{width:16px;height:16px}
+@media (max-width:840px){header .version{display:none}header .review{margin-left:auto}}
+@media (max-width:690px){
+ header{display:grid;grid-template-columns:1fr auto;gap:0 10px;min-height:0;padding:15px 0 13px}
+ header .review{grid-column:1;grid-row:2;margin:5px auto 0 0;font-size:13px}
+ .start{grid-column:2;grid-row:1/3}
+ .title .review{font-size:13px}
+}
+@media(max-width:365px){header .start{font-size:13px;padding:9px 10px}}
+
+/* The credits and the links back into the running game belong to the
+   public player. The offline comparison has its own controls instead. */
+#sources{padding:0 0 26px;scroll-margin-top:16px}
+#screen{scroll-margin-top:16px}
+#sources ol{margin:0 0 16px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+#sources li{border-top:1px solid var(--line)}
+#sources li a{border-radius:0;display:grid;grid-template-columns:minmax(90px,27%) 1fr 18px;align-items:start;gap:16px;padding:20px 0}
+#sources img{width:100%;height:auto;border-radius:6px}
+#sources a strong{display:block;font-size:18px;line-height:1.16}
+#sources a span{display:block;color:var(--gold);font-weight:500;font-size:14px;margin:5px 0 7px}
+#sources a svg{width:17px;transform:rotate(-45deg);color:var(--gold)}
+#sources p{font-size:14px;line-height:1.45;color:#b7c7d9}
+#sources>p{max-width:92ch}
+#sources .section-head{margin-top:0}
+footer a:last-child{color:var(--gold)}
+#screen:has(#phone:not([hidden])){background:radial-gradient(ellipse,#1c3042,#050b12)}
+@media(max-width:970px){
+ #sources ol{grid-template-columns:1fr}
+ #sources li a{grid-template-columns:minmax(84px,22%) 1fr 18px}
+}
+@media(max-width:690px){
+ #sources li a{gap:10px;grid-template-columns:minmax(68px,22%) 1fr}
+ #sources a strong{font-size:16px}
+ #sources a span{font-size:13px}
+ #sources li svg{display:none}
+ #sources .section-head{flex-wrap:wrap;gap:9px}
+ #sources h2{font-size:29px}
+ #screen:has(#phone:not([hidden])){aspect-ratio:9/16;width:auto;margin:auto;max-width:100%;max-height:73svh}
+}
+</style>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</svg>
+<header>
+ <h1><img src="../boston-drive-hud.svg" width="1424" height="224" alt="Boston Drive"></h1>
+ <div class="version">Official trailer</div>
+ <a class="review" href="#sources">Image credits</a>
+
+ <a class="start" href="../">Play game <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <div class="cinema">
+   <div id="screen">
+    <video id="wide" preload="none" playsinline poster="cover.jpg" src="signals-vi.mp4" data-save="signals-vi.mp4" aria-label="Signals VI, widescreen"></video>
+    <video id="phone" preload="none" playsinline poster="phone-1506-594.jpg" src="signals-vi-vertical.mp4" data-save="signals-vi-vertical.mp4" aria-label="Signals VI, vertical" hidden></video>
+    <button type="button" id="start" aria-label="Play trailer">
+     <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5v22L27 16z"/></svg>Watch trailer</span>
+    </button>
+    <span id="error" role="alert" hidden>Use Save MP4 to open this cut in your video player.</span>
+   </div>
+   <div class="tools">
+    <div class="modes" role="group" aria-label="Trailer format">
+     <button type="button" aria-pressed="true" data-mode="wide"><i></i>Widescreen <span>1:31</span></button>
+     <button type="button" aria-pressed="false" data-mode="phone"><i></i>Vertical <span>0:52</span></button>
+    </div>
+    <div class="playpoint">
+     <span id="tip">Pause to play a scene</span>
+     <a id="here" hidden data-file="../" target="_blank" rel="noopener" title="Open this scene in the game in a new tab"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <button id="cc" type="button" aria-label="English captions" aria-pressed="false" title="English captions">CC</button>
+    <a id="save" href="signals-vi.mp4" download aria-label="Save MP4"><svg aria-hidden="true"><use href="#download"/></svg><span>Save MP4</span></a>
+   </div>
+  </div>
+  <aside>
+   <div class="title"><h2 id="title">Chapters</h2><small>Signals VI</small></div>
+   <nav id="chapters" aria-label="Trailer chapters"><button class="cue" type="button" data-wide="0" data-phone="0">
+        <img width="160" height="90" src="wide-0105-256.jpg" alt="">
+        <span>Boston Harbor</span><time></time></button>
+<button class="cue" type="button" data-wide="8.8" data-phone="6.6">
+        <img width="160" height="90" src="wide-0312-256.jpg" alt="">
+        <span>Two lanterns</span><time></time></button>
+<button class="cue" type="button" data-wide="20.8" data-phone="10.8">
+        <img width="160" height="90" src="wide-0737-256.jpg" alt="">
+        <span>Use your blinker, kid!</span><time></time></button>
+<button class="cue" type="button" data-wide="30.2" data-phone="20.2">
+        <img width="160" height="90" src="wide-1053-256.jpg" alt="">
+        <span>Cambridge &amp; the T</span><time></time></button>
+<button class="cue" type="button" data-wide="45.7" data-phone="29.2">
+        <img width="160" height="90" src="wide-1401-256.jpg" alt="">
+        <span>Common to Copley</span><time></time></button>
+<button class="cue" type="button" data-wide="55.2" data-phone="32.2">
+        <img width="160" height="90" src="wide-1715-256.jpg" alt="">
+        <span>Tasty Burger</span><time></time></button>
+<button class="cue" type="button" data-wide="59.2" data-phone="35.2">
+        <img width="160" height="90" src="wide-1792-256.jpg" alt="">
+        <span>North End</span><time></time></button>
+<button class="cue" type="button" data-wide="61.7" data-phone="37.2">
+        <img width="160" height="90" src="wide-1932-256.jpg" alt="">
+        <span>Fenway to Storrow</span><time></time></button></nav>
+  </aside>
+ </section>
+ <section aria-labelledby="explore">
+  <div class="section-head"><h2 id="explore">Jump in</h2>
+   <a href="../#challenges">All challenges <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="tiles">
+   <a class="scene" href="../#green=spmnl/e/drive"><img src="cab.jpg" width="768" height="480" alt="">
+    <div><small>Science Park</small><h3>Drive the Green Line</h3>
+    <p>Close the doors with <kbd>E</kbd>. Use <kbd>W</kbd> for power and <kbd>S</kbd> to brake at the next three stops.</p>
+    <svg aria-hidden="true"><use href="#arrow"/></svg></div></a>
+   <a class="scene" href="../?time=18.41&amp;season=fall#enter=tasty/pool"><img src="wide-1754-900.jpg" width="900" height="506" alt="">
+    <div><small>Central Square</small><h3>Break at Tasty Burger</h3>
+    <p>Click to aim. Set the power with <kbd>↑</kbd> <kbd>↓</kbd> and press <kbd>Space</kbd> to shoot.</p>
+    <svg aria-hidden="true"><use href="#arrow"/></svg></div></a>
+   <a class="scene" href="../?time=18.53&amp;season=fall#enter=regina/order"><img src="wide-1795-900.jpg" width="900" height="506" alt="">
+    <div><small>North End</small><h3>Order a pie at Regina</h3>
+    <p>Pick a pie with <kbd>1</kbd>–<kbd>4</kbd> at the original Thacher Street shop, then try a shift at the oven.</p>
+    <svg aria-hidden="true"><use href="#arrow"/></svg></div></a>
+  </div>
+ </section>
+ <nav class="places" aria-label="Explore Boston">
+  <strong>Explore Boston</strong>
+  <a href="../?season=summer&amp;time=14.2#common=walks">Boston Common <span>Ten walks and views</span></a>
+  <a href="../#enter=santarpios/gallery">Santarpio’s Pizza <span>Browse 29 sports prints</span></a>
+  <a href="../#play=cbi">Esplanade Regatta <span>Sail on the Charles</span></a>
+ </nav>
+ <nav class="places" aria-label="Brattle Book Shop">
+        <strong>Brattle Book Shop</strong>
+        <a href="../?time=15.4&amp;season=fall#enter=brattle/yard">Browse the carts <span>West Street</span></a>
+        <a href="../#transit=brattle/harsq">Take the T <span>From Harvard Square</span></a>
+       </nav>
+ <nav class="places" aria-label="Cockpit views">
+  <strong>From the cab</strong>
+  <a href="../?camera=driver&amp;season=fall&amp;time=17.43#charles">Highlander <span>Take the wheel</span></a>
+  <a href="../?season=fall&amp;time=17.4#red=knncl/cab">Red Line <span>Ride over the Charles</span></a>
+  <a href="../?season=fall&amp;time=17.4#play=operator">Operate the train <span>Start at Kendall/MIT</span></a>
+ </nav>
+ <nav class="places" aria-label="Drive">
+  <strong>Behind the wheel</strong>
+  <a href="../?time=16.6&amp;season=fall#-347,493,-1.22">Copley Square <span>Cross the finish line</span></a>
+  <a href="../#pickups">Newbury Street <span>Double parked</span></a>
+  <a href="../?time=18.41&amp;season=fall#enter=tasty/order">Tasty Burger <span>Place an order</span></a>
+ </nav>
+ <nav class="places" aria-label="More quick starts">
+  <strong>After hours</strong>
+  <a href="../?mirror=long#enter=manray/dance">ManRay <span>Long set</span></a>
+  <a href="../#enter=phoenix/penalties">The Phoenix Landing <span>Eight saves</span></a>
+  <a href="../#enter=sojuba/pour">SOJUba <span>Pour three drinks</span></a>
+ </nav>
+ <section id="sources" aria-labelledby="archive">
+      <div class="section-head"><h2 id="archive">Image <span>credits</span></h2><a href="#screen">Back to trailer ↑</a></div>
+      <ol><li><a href="https://www.loc.gov/item/2004671510/" rel="noopener noreferrer" target="_blank">
+          <img src="wide-0049-320.jpg" alt="" loading="lazy" width="320" height="180">
+          <div><strong>A south east view of the great town of Boston</strong>
+           <span>John Carwitham, c. 1730–60 · Library of Congress</span>
+           <p>A view of the waterfront several decades before the Tea Party. The date on the title card refers to the protest.</p></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="https://www.loc.gov/item/91795889/" rel="noopener noreferrer" target="_blank">
+          <img src="wide-0138-320.jpg" alt="" loading="lazy" width="320" height="180">
+          <div><strong>Destruction of tea at Boston Harbor</strong>
+           <span>N. Currier, 1846 · Library of Congress</span>
+           <p>Both the wide view and the close-up come from this hand-colored lithograph, made more than seventy years after the protest.</p></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="https://www.loc.gov/item/gm71000624/" rel="noopener noreferrer" target="_blank">
+          <img src="wide-0399-320.jpg" alt="" loading="lazy" width="320" height="180">
+          <div><strong>Boston, its environs and harbour</strong>
+           <span>Page, Montrésor &amp; Faden, 1778 · Library of Congress</span>
+           <p>The map shows Boston in 1775. The animated line traces an approximate crossing to Lechmere Point.</p></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Plate_I,_The_Battle_of_Lexington,_Amos_Doolittle_engravings_of_the_Battle_of_Lexington_and_Concord,_December_1775,_reprint_by_Charles_E._Goodspeed,_Boston,_1903_-_Concord_Museum_-_Concord,_MA_-_DSC05585.JPG" rel="noopener noreferrer" target="_blank">
+          <img src="wide-0489-320.jpg" alt="" loading="lazy" width="320" height="180">
+          <div><strong>The Battle of Lexington, plate I</strong>
+           <span>Amos Doolittle, 1775 · Concord Museum</span>
+           <p>After Ralph Earl. Charles E. Goodspeed reprint, Boston, 1903. Photograph by Daderot, CC0, via Wikimedia Commons.</p></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Plate_III,_The_Engagement_at_Concord,_Amos_Doolittle_engravings_of_the_Battle_of_Lexington_and_Concord,_December_1775,_reprint_by_Charles_E._Goodspeed,_Boston,_1903_-_Concord_Museum_-_Concord,_MA_-_DSC05586.JPG" rel="noopener noreferrer" target="_blank">
+          <img src="wide-0543-320.jpg" alt="" loading="lazy" width="320" height="180">
+          <div><strong>The Engagement at Concord, plate III</strong>
+           <span>Amos Doolittle, 1775 · Concord Museum</span>
+           <p>After Ralph Earl. Charles E. Goodspeed reprint, Boston, 1903. Photograph by Daderot, CC0, via Wikimedia Commons.</p></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="https://www.loc.gov/item/2021667578/" rel="noopener noreferrer" target="_blank">
+          <img src="wide-0589-320.jpg" alt="" loading="lazy" width="320" height="180">
+          <div><strong>Declaration of Independence, Dunlap broadside</strong>
+           <span>John Dunlap, 1776 · U.S. National Archives</span>
+           <p>Printed in Philadelphia on the night of July 4. Digitized copy from the U.S. National Archives, via the Library of Congress.</p></div>
+          <svg aria-hidden="true"><use href="#arrow"/></svg></a></li></ol>
+      <p>Each image links to the original catalog record or museum photograph.
+      Boston Drive supplied the city, train sounds and station announcements. The trailer uses custom cameras,
+      lighting and staged action. The narrator, driver, score and additional effects were made with OpenAI Sound.</p>
+    </section>
+</main>
+<footer><span>Boston Drive <b>·</b> Signals VI</span><a href="#sources">Image credits</a><a href="../">Play Boston Drive</a></footer>
+<script>const subtitles=[[[0.26, 2.65, "Boston, 1773."], [2.9, 4.68, "To protest a British tax,"], [4.72, 8.45, "colonists dump 342 chests of tea\ninto the harbor."], [8.9, 10.31, "Sixteen months later,"], [10.34, 12.3, "two lanterns in Old North Church"], [12.35, 14.68, "warn that British troops\nare crossing the Charles."], [15.05, 17.64, "The next day,\nat Lexington and Concord,"], [17.75, 20.32, "the war for American independence begins."], [20.97, 22.99, "Back then, Boston knew how to signal."], [23.4, 24.51, "But not anymore."], [24.51, 25.07, "[Horn honks]"], [25.08, 26.63, "[Driver] Use your blinker, kid!"], [26.88, 28.66, "You can’t park here!"], [28.94, 30.39, "[Blinker clicks, drums kick in]"], [32.9, 34.51, "One if by land."], [35.6, 37.22, "Two if by sea."], [38.3, 40.16, "Three, if you're taking the T."], [42.5, 45.57, "[Train announcement]\nNow arriving at Charles/MGH."], [56.73, 57.96, "[Service bell rings]"], [58.26, 59.45, "[Pool balls scatter]"], [66.36, 68.42, "[Bat cracks, crowd cheers]"], [69.77, 71.63, "[Tires squeal]"], [73.76, 75.86, "[Steel rattles, body thumps]"], [79.7, 81.15, "[Metal crunches]"], [86.33, 88.03, "Boston Drive."], [88.43, 90.71000000000001, "[Train announcement]\nNow arriving at Park Street."]], [[0.26, 2.58, "Boston, 1773."], [2.63, 4.65, "Colonists dump 342 chests"], [4.66, 6.42, "of tea into the harbor."], [6.62, 7.99, "Sixteen months later,"], [8.03, 10.64, "the war for American\nindependence begins."], [10.97, 12.99, "Back then, Boston knew\nhow to signal."], [13.4, 14.51, "But not anymore."], [14.51, 15.07, "[Horn honks]"], [15.08, 16.63, "[Driver]\nUse your blinker, kid!"], [16.88, 18.66, "You can’t park here!"], [18.94, 20.39, "[Blinker clicks,\ndrums kick in]"], [20.9, 22.51, "One if by land."], [23.6, 25.22, "Two if by sea."], [26.3, 28.16, "Three, if you're\ntaking the T."], [33.23, 34.44, "[Service bell rings]"], [34.64, 35.84, "[Pool balls scatter]"], [38.75, 40.39, "[Bat cracks, crowd cheers]"], [40.76, 42.86, "[Steel rattles, body thumps]"], [44.2, 45.36, "[Metal crunches]"], [48.33, 50.1, "Boston Drive."], [50.54, 51.73, "[Train announcement]\nPark Street."]]], routes=[[[0,"Play Midnight Ride","#play=lantern",0,0.8977272727272727],[2.933333333333333,"Play Midnight Ride","#play=lantern",2.6333333333333333,0],[5.766666666666667,"Play Midnight Ride","#play=lantern",2.6333333333333333,1.3076923076923077],[8.8,"Play Midnight Ride","#play=lantern",6.6,0.4777777777777778],[11.8,"Play Midnight Ride","#play=lantern",6.6,0],[15,"Play Midnight Ride","#play=lantern",8.033333333333333,0.6666666666666666],[17,"Play Midnight Ride","#play=lantern",9.366666666666667,0.7049180327868853],[19.033333333333335,"Play Midnight Ride","#play=lantern",9.366666666666667,0],[20.8,"Play Midnight Ride","#play=lantern",10.8,1],[24.333333333333332,"Drive Charles Street","?time=19.25&season=fall#charles",14.333333333333334,1],[24.8,"Drive Charles Street","?time=19.25&season=fall#charles",14.8,1],[29,"Drive Charles Street","?time=19.25&season=fall#charles",19,1],[30.2,"Drive Cambridge","?season=fall&time=16.25#-2540.6070432585198,-1091.022518192147,-.6847",20.2,0.5405405405405406],[33.9,"Visit MIT","?season=fall&time=9.12#-1298.0227922127265,-444.86427639690214,2.1699",22.2,0.8043478260869565],[35.43333333333333,"Sail from MIT","?time=17.7&season=fall#play=mit",23.433333333333334,1],[38.2,"Ride the Green Line","?season=fall&time=16.9#green=amory",26.2,0.6],[40.7,"Race the Red Line","?season=fall&time=17.4#-124.031,-838.449,-1.6732",27.7,0.6],[43.2,"Ride the Red Line","?season=fall&time=17.4#red=knncl/cab",27.7,0],[45.7,"See the State House","?time=15.62&season=fall#938,-402,0,0,.1086,42,40",29.2,0.75],[47.7,"Visit State Street","?time=7.38&season=summer#1494,-522,1.6,1.6,.1086,40,19",29.2,0],[49.7,"See Trinity Church","?time=15.48&season=fall#-147,504,1,1,.1086,44,16",30.7,0.75],[51.7,"Enter Bates Hall","?time=15.5&season=summer#enter=library/bates",30.7,0],[53.7,"Take the wheel","?camera=driver&season=fall&time=17.43#-124.031,-838.449,-1.6732",20.2,0],[55.2,"Order at Tasty","?time=18.41&season=fall#enter=tasty/order",32.2,0.6666666666666666],[56.7,"Order at Tasty","?time=18.41&season=fall#enter=tasty/order",33.2,1],[57.7,"Play pool","?time=18.41&season=fall#enter=tasty/pool",34.2,0.6666666666666666],[59.2,"Order at Regina","?time=18.53&season=fall#enter=regina/order",35.2,0.6666666666666666],[60.7,"Visit Hanover St","?time=18.53&season=fall#1718.92,-1123.68,.85,.85,.008,45,3",36.2,1],[61.7,"Drive by Fenway","?season=summer&time=17.6#event=baseball",37.2,0],[63.7,"See the Monster","?time=17.3&season=summer#enter=fenway/view",37.2,0.5],[65.7,"Bat at Fenway","?season=summer&time=17.6#enter=fenway/bat",38.2,0.75],[67.7,"Dance at ManRay","?night=1#enter=manray/dance",39.7,0.5],[69.7,"Drive in the snow","?season=winter&time=17.05&weather=snow&camera=driver#charles",40.7,0],[71.7,"Order dry pot","?time=18#enter=spice/drypot",40.7,0],[73.7,"Ride the slide","#play=slide",40.7,1],[76.7,"Drive in the rain","?night=1&weather=rain&camera=driver#charles",43.7,0],[78.2,"Play Storrowed","?season=fall&time=16.8#play=storrow",43.7,0],[79.2,"Play Storrowed","?season=fall&time=16.8#play=storrow",43.7,0.75],[81.2,"Cross the Zakim","?season=fall&time=18.58#941.6216,-1654.7953,-2.4437",45.2,0.6333333333333333],[83.2,"Race the Red Line","?season=fall&time=17.4#-124.031,-838.449,-1.6732",46.46666666666667,0.49333333333333335],[85.7,"Race the Red Line","?season=fall&time=17.4#-124.031,-838.449,-1.6732",47.7,0.8113207547169812]],[[0,"Play Midnight Ride","#play=lantern",0,1.1139240506329113],[2.6333333333333333,"Play Midnight Ride","#play=lantern",5.766666666666667,0.7647058823529411],[6.6,"Play Midnight Ride","#play=lantern",8.8,2.0930232558139537],[8.033333333333333,"Play Midnight Ride","#play=lantern",15,1.5],[9.366666666666667,"Play Midnight Ride","#play=lantern",17,1.4186046511627908],[10.8,"Play Midnight Ride","#play=lantern",20.8,1],[14.333333333333334,"Drive Charles Street","?time=19.25&season=fall#charles",24.333333333333332,1],[14.8,"Drive Charles Street","?time=19.25&season=fall#charles",24.8,1],[19,"Drive Charles Street","?time=19.25&season=fall#charles",29,1],[20.2,"Drive Cambridge","?season=fall&time=16.25#-2540.6070432585198,-1091.022518192147,-.6847",30.2,1.85],[22.2,"Visit MIT","?season=fall&time=9.12#-1298.0227922127265,-444.86427639690214,2.1699",33.9,1.2432432432432432],[23.433333333333334,"Sail from MIT","?time=17.7&season=fall#play=mit",35.43333333333333,1],[26.2,"Ride the Green Line","?season=fall&time=16.9#green=amory",38.2,1.6666666666666667],[27.7,"Race the Red Line","?season=fall&time=17.4#-124.031,-838.449,-1.6732",40.7,1.6666666666666667],[29.2,"See the State House","?time=15.62&season=fall#938,-402,0,0,.1086,42,40",45.7,1.3333333333333333],[30.7,"See Trinity Church","?time=15.48&season=fall#-147,504,1,1,.1086,44,16",49.7,1.3333333333333333],[32.2,"Order at Tasty","?time=18.41&season=fall#enter=tasty/order",55.2,1.5],[33.2,"Order at Tasty","?time=18.41&season=fall#enter=tasty/order",56.7,1],[34.2,"Play pool","?time=18.41&season=fall#enter=tasty/pool",57.7,1.5],[35.2,"Order at Regina","?time=18.53&season=fall#enter=regina/order",59.2,1.5],[36.2,"Visit Hanover St","?time=18.53&season=fall#1718.92,-1123.68,.85,.85,.008,45,3",60.7,1],[37.2,"See the Monster","?time=17.3&season=summer#enter=fenway/view",63.7,2],[38.2,"Bat at Fenway","?season=summer&time=17.6#enter=fenway/bat",65.7,1.3333333333333333],[39.7,"Dance at ManRay","?night=1#enter=manray/dance",67.7,2],[40.7,"Ride the slide","#play=slide",73.7,1],[43.7,"Play Storrowed","?season=fall&time=16.8#play=storrow",79.2,1.3333333333333333],[45.2,"Cross the Zakim","?season=fall&time=18.58#941.6216,-1654.7953,-2.4437",81.2,1.5789473684210527],[46.46666666666667,"Race the Red Line","?season=fall&time=17.4#-124.031,-838.449,-1.6732",83.2,2.027027027027027],[47.7,"Race the Red Line","?season=fall&time=17.4#-124.031,-838.449,-1.6732",85.7,1.2325581395348837]]]
+// The public site proxy can return a full 200 for a media range request.
+// Stream directly from the same published Pages build for native seeking.
+// Only the clicked movie loads. Keep posters, saves and game links local.
+if (location.hostname === 'boston-drive.aecohen.chatgpt.site') {
+  const origin = 'https://acoh64.github.io/Boston-Drive/trailer/'
+  for (const movie of document.querySelectorAll('video')) {
+    const file = movie.dataset.save
+    movie.crossOrigin = 'anonymous'
+    movie.src = origin + file
+    movie.addEventListener('error', () => {
+      // A browser or a network policy may block a cross-origin video. Keep
+      // a same-origin path to the same film and let the viewer play it.
+      const at = movie.currentTime
+      movie.removeAttribute('crossorigin')
+      movie.src = file
+      if (at > 0) movie.currentTime = at
+      if (!movie.hidden && movie.controls) movie.play().catch(() => {})
+    }, {once:true})
+  }
+}
+
+'use strict'
+const byId = id => document.getElementById(id)
+const videos = [byId('wide'), byId('phone')]
+const cues = [...document.querySelectorAll('.cue')]
+const modes = [...document.querySelectorAll('[data-mode]')]
+const playButton = byId('start'), cc = byId('cc'), error = byId('error')
+let current = videos[0], captions = false
+const jump = byId('here'), hint = byId('tip')
+
+function scene(film) {
+  const list = routes[videos.indexOf(film)]
+  return list.filter(([start]) => start <= film.currentTime + 0.000001).pop()
+}
+
+function position() {
+  const at = current.currentTime
+  const here = current.paused && current.controls && at > 0 && !current.ended
+  hint.hidden = here
+  jump.hidden = !here
+  if (!here) return
+  const [, label, target] = scene(current)
+  jump.href = jump.dataset.file + target
+  jump.firstElementChild.textContent = label
+}
+
+function update() {
+  position()
+  const at = current.currentTime + 0.001
+  const selected = cues.filter(c => Number(c.dataset[current.id]) <= at).pop()
+  for (const c of cues) {
+    if (c === selected) c.setAttribute('aria-current','true')
+    else c.removeAttribute('aria-current')
+  }
+}
+function labelTimes() {
+  for (const c of cues) {
+    const second = Number(c.dataset[current.id])
+    const time = c.querySelector('time')
+    time.dateTime = 'PT' + second + 'S'
+    const rounded = Math.round(second)
+    time.textContent = Math.floor(rounded/60) + ':' + String(rounded%60).padStart(2,'0')
+  }
+  update()
+}
+// The opening plates put the source lines at the foot of the frame. Native
+// controls also push bottom captions up into the type on the final card.
+function placeCue(film, cue) {
+  const wide = film === videos[0], at = cue.startTime
+  if (at < (wide ? 20.5 : 10.8) || at > (wide ? 86 : 48)) {
+    if (!('line' in cue)) return
+    cue.line = 0
+    if (wide && (at < 2.7 || at > 86)) {
+      cue.align = 'start'
+      cue.position = 2
+    }
+  }
+}
+const observed = new WeakSet()
+function applyCaptions(film) {
+  let track = Array.from(film.textTracks).find(t => /captions|subtitles/.test(t.kind))
+  if (!track && window.VTTCue) {
+    // Add actual timed cues in browsers that cannot read MP4 mov_text.
+    // Use the embedded cue list so captions also work offline.
+    track = film.addTextTrack('captions','English','en')
+    track.mode = 'hidden'
+    for (const [a,b,line] of subtitles[videos.indexOf(film)]) {
+      const cue = new VTTCue(a,b,line)
+      placeCue(film, cue)
+      track.addCue(cue)
+    }
+    observed.add(track)
+  } else if (track && !observed.has(track) && track.addEventListener) {
+    // In-band MP4 subtitles can arrive one cue at a time in WebKit.
+    observed.add(track)
+    track.addEventListener('cuechange', () => {
+      for (const cue of Array.from(track.activeCues || [])) placeCue(film, cue)
+    })
+  }
+  if (track) track.mode = captions ? 'showing' : 'disabled'
+  if (current === film) {
+    cc.hidden = !track
+    cc.setAttribute('aria-pressed',String(captions))
+  }
+}
+function play(at) {
+  const film = current
+  if (typeof at === 'number') film.currentTime = at
+  error.hidden = true
+  film.controls = true
+  film.play().catch(reason => {
+    if (film !== current || reason.name === 'AbortError') return
+    playButton.hidden = true
+    error.hidden = false
+  })
+}
+for (const film of videos) {
+  film.addEventListener('loadedmetadata', () => applyCaptions(film))
+  if (film.readyState) applyCaptions(film)
+  film.textTracks.addEventListener('change', () => {
+    if (current !== film) return
+    captions = Array.from(film.textTracks).some(t => /captions|subtitles/.test(t.kind) && t.mode === 'showing')
+    cc.setAttribute('aria-pressed',String(captions))
+  })
+  film.addEventListener('timeupdate', () => { if (current === film) update() })
+  film.addEventListener('pause', () => { if (current === film) position() })
+  film.addEventListener('seeked', () => { if (current === film) update() })
+  film.addEventListener('play', () => {
+    if (film !== current) return film.pause()
+    playButton.hidden = true
+    error.hidden = true
+    position()
+  })
+  film.addEventListener('ended', () => {
+    if (film === current) {
+      film.controls = false
+      playButton.hidden = false
+      position()
+    }
+  })
+}
+playButton.addEventListener('click', () => play(current.ended ? 0 : undefined))
+cc.addEventListener('click', () => {
+  captions = !captions
+  applyCaptions(current)
+})
+for (const c of cues) c.addEventListener('click', () => play(Number(c.dataset[current.id])))
+for (const mode of modes) mode.addEventListener('click', () => {
+  if (mode.dataset.mode === current.id) return
+  const previous = current
+  const resume = !previous.paused
+  const started = previous.currentTime > 0 && !previous.ended
+  const [from,,,to,scale] = scene(previous)
+  const offset = Math.max(previous.currentTime-from,0) * scale
+  previous.pause()
+  previous.hidden = true
+  current = byId(mode.dataset.mode)
+  current.hidden = false
+  current.controls = started
+  error.hidden = true
+  playButton.hidden = started
+  if (started) {
+    // A paused switch has no play() call to wake a preload="none" video.
+    if (!current.readyState && !resume) current.preload = 'auto'
+    current.currentTime = to + offset
+  }
+  else if (current.currentTime > 0) current.load()
+  if (current.readyState) applyCaptions(current)
+  byId('save').href = current.dataset.save || current.src
+  for (const item of modes) item.setAttribute('aria-pressed', String(item === mode))
+  labelTimes()
+  if (resume) play()
+})
+window.addEventListener('pagehide', () => current.pause())
+labelTimes()
+</script>
+</body></html>

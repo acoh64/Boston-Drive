@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brattle Book Shop · Boston Drive</title>
+<link rel="icon" href="$icon" type="image/svg+xml">
+<style>$style</style>
+</head>
+<body>
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="go" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="ticket" viewBox="0 0 34 28"><path fill="currentColor" stroke="none" d="M1 4h32v7a3 3 0 0 0 0 6v7H1v-7a3 3 0 0 0 0-6Z"/><path stroke="var(--red)" stroke-dasharray="2 3" d="M23 5v17"/><path stroke="var(--red)" d="M7 11h11M7 17h8"/></symbol>
+</svg>
+<header>
+ <a href="$launcher" class="brand"><img width="1424" height="224" src="$brand" alt="Boston Drive"></a>
+ <a class="return" href="$launcher">Game menu</a>
+ <a href="$watch" class="full"><svg aria-hidden="true"><use href="#play"/></svg>Full trailer</a>
+</header>
+<main>
+ <section class="feature">
+  <article>
+   <small>9 West Street &nbsp; / &nbsp; Boston</small>
+   <h1>Brattle<br><em>Book Shop</em></h1>
+   <p>A reader left six trolley tickets in the books. Follow the clues through the sale lot and all three floors to earn a West Street postcard.</p>
+   <a class="enter" href="$game?season=fall&amp;time=15.4#enter=brattle/yard"><svg aria-hidden="true"><use href="#ticket"/></svg>Start in the sale lot <svg aria-hidden="true"><use href="#go"/></svg></a>
+   <a class="ride" href="$game#transit=brattle/harsq"><b aria-hidden="true">T</b>Ride from Harvard <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </article>
+  <figure>
+   <div id="theater">
+    <video id="reel" src="$video" width="1920" height="1080" preload="metadata" muted loop playsinline poster="$poster" controls aria-label="Silent walkthrough of Brattle Book Shop in Boston Drive"></video>
+    <div id="controls" hidden>
+     <button id="toggle" aria-label="Play tour"><svg><use href="#play"/></svg></button>
+     <strong id="caption">West Street</strong>
+     <input type="range" min="0" step="0.033333" max="30.233" value="0" id="position" aria-label="Tour position">
+     <time id="clock">0:00 / 0:30</time>
+     <button id="big" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+    </div>
+   </div>
+  </figure>
+ </section>
+ <nav class="keys" aria-label="Game controls">
+   <span><kbd>WASD</kbd> Walk</span><span><kbd>E</kbd> Browse</span>
+   <span><kbd>←</kbd><kbd>→</kbd> Pick a book</span><span><kbd>Space</kbd> Read</span>
+   <span><kbd>T</kbd> Next clue</span><span><kbd>Esc</kbd> Back</span>
+ </nav>
+ <section aria-label="More places to start">
+  <h2>Other ways in</h2>
+  <nav class="stoplist">$stops</nav>
+ </section>
+</main>
+<footer><span>Boston Drive &nbsp; / &nbsp; Desktop $build</span>
+ <a href="$game#places">Explore all 28 places <svg><use href="#go"/></svg></a>
+ <a href="$video" download>Save tour</a>
+ <span>© OpenStreetMap contributors</span>
+</footer>
+<script>const shots=$cue
+$client</script>
+</body></html>

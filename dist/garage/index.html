@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Highlander Garage · Boston Drive</title>
+<meta name="description" content="Take a 3D tour of a 2004 Highlander V6. Swing open the doors, try the lights and explore the original cabin.">
+<meta property="og:title" content="Highlander Garage · Boston Drive">
+<meta property="og:description" content="Orbit the car, pop the liftgate or take the driver’s seat.">
+<meta property="og:image" content="https://acoh64.github.io/Boston-Drive/garage/front.webp">
+<meta name="theme-color" content="#eef0f1">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="front.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js?v=13.1"></script>
+</head>
+<body class="waiting">
+<main id="stage" aria-label="Interactive 2004 Toyota Highlander">
+<div id="still"><img id="poster" src="front.webp" alt="2004 Toyota Highlander in black, driver’s side and front"></div>
+<header>
+<div class="model"><h1><img src="../boston-drive-hud.svg" alt="Boston Drive" width="1424" height="224" draggable="false"></h1><div class="eyebrow">2004 Highlander &nbsp; / &nbsp; Garage</div></div>
+<div id="tour" class="island" hidden><svg viewBox="0 0 24 24"><path d="M5 17l-2-10c-.4-3 3-4 4-1l3 8 8-.2c4 0 4 4 1 4H8c-1 0-2 0-3-1Zm0 4h14"/></svg><select id="detail" aria-label="Interior camera"></select><svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+<button hidden class="island" id="run" aria-pressed="false">Spin wheels</button>
+<div id="top">
+<button hidden class="island" id="plate">BCHERF</button>
+<div class="controls island live">
+<button id="all" title="Open or close the four doors (D)" aria-pressed="false" aria-label="Toggle doors"><svg viewBox="0 0 24 24"><path d="M3 19V9l6-6h12v16zM3 10h18M14 4v6m2 4h2"/></svg><span>Doors</span></button>
+<button id="gate" title="Open or close the liftgate (H)" aria-label="Toggle liftgate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 11l4-5h9l3 8v4h-4M2 18h3M15 6l7-3M4 11h8V7"/><circle cx="9" cy="17" r="3"/></svg><span>Hatch</span></button>
+<button id="lights" title="Toggle lights" aria-label="Toggle lights" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4Q2 5 2 12t9 8q4-8 0-16Zm5 4 6-2m-5 6h5m-6 4 6 2"/></svg><span>Lights</span></button>
+<button id="tools" aria-expanded="false" aria-controls="panel" title="More controls" aria-label="More controls"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+</div>
+<button class="share" id="share" title="Share this view" aria-label="Share this view"><svg viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 0l4-4a5 5 0 1 0-7-7l-2 2M15 10a5 5 0 0 0-7 0l-4 4a5 5 0 1 0 7 7l2-2"/></svg><span>Share</span></button>
+<a class="driveButton" href="../#resume" aria-label="Return to drive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.6"/><path d="M2 11l7.5 1m5 0 7.5-1M12 15v7"/></svg>Drive</a></div>
+</header>
+<div class="rail island live">
+<button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+<hr>
+<button id="spin" aria-label="Rotate automatically" title="Rotate automatically" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6.5 7C-1 9-1 15 8 17c7 2 14-1 14-5 0-2-2-4-5-5M10 14l3 4-4 3M12 3v7"/></svg></button>
+<button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 9a8.3 8.3 0 1 1 .6 7M4 3v6h6"/></svg></button>
+</div>
+<div id="load" role="status"><span id="message">Preparing 3D tour</span><progress id="progress" max="100" value="2"></progress></div>
+<div id="views">
+<div id="hint" aria-live="polite"></div>
+<nav aria-label="Camera views" class="island">
+<button data-view="Front" class="active"><img src="front.webp" alt="">Front</button>
+<button data-view="Rear"><img src="rear.webp" alt="">Rear</button>
+<button data-view="Driver"><img src="driver.webp" alt="">Driver</button>
+<button data-view="Passenger"><img src="cabin.webp" alt="">Cabin</button>
+<button data-view="Cargo"><img src="cargo.webp" alt="">Cargo</button>
+<button data-view="Wheels"><img src="wheel.webp" alt="">Wheels</button>
+</nav></div>
+<button class="corner" id="about" aria-label="About the model"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3h.01"/></svg><span>About the model</span></button>
+<button id="night" class="corner live" title="Change studio lighting" aria-label="Night studio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/></svg><span>Night studio</span></button>
+<aside hidden id="panel" class="island" aria-label="Model settings">
+<button class="close" id="dismiss" aria-label="Close panel">×</button>
+<h2>More controls</h2>
+<h3>Camera</h3>
+<div class="grid"><button data-jump="Plate">BCHERF plate</button><button data-jump="Profile">Side profile</button><button data-jump="Below">Underbody</button><button data-jump="Cabin">Cutaway</button><button data-jump="Bench">Rear seat</button><button data-jump="Dials">Instruments</button><button data-jump="Stereo">Stereo</button></div>
+<h3>Individual doors</h3><div class="grid"><button data-part="FL">Driver</button><button data-part="FR">Passenger</button><button data-part="RL">Rear left</button><button data-part="RR">Rear right</button></div>
+<h3>Body</h3><div class="grid"><button id="windows">Lower windows</button><button id="roof">Hide roof</button></div>
+<label>Exposure <input type="range" id="exp" min="0.45" max="2" step=".05" value="1"></label>
+</aside>
+<dialog id="info"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>About this Highlander</h2>
+<img src="open.webp" alt="The Highlander with all four doors open">
+<p>This first-generation Toyota Highlander was rebuilt in 3D using photos and partial scans of a 2004 V6. Look for the worn clear coat, the scuffs on the driver’s armrest and the phone cable looped around the shifter.</p>
+<p>Drag to orbit, scroll or pinch to zoom, and double-click a detail to focus. In the cabin, drag to look around and use the camera menu to change seats.</p>
+<p class="credits">Adapted from <a href="https://sketchfab.com/3d-models/toyota-highlander-mk1xu20-2003-c4abf4e84ac34b29a482d0c64cd99f1c" target="_blank" rel="noopener noreferrer">Nieve5677’s 2003 XU20</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. The cabin, trim, wheels, surfaces and moving parts were remodeled. The custom Massachusetts plate reads BCHERF. Its registration accents are fictional. Some hidden details and readings are approximate.</p>
+<p class="credits"><a href="../three-license.txt" target="_blank">Three.js</a> · <a href="../meshoptimizer-license.txt" target="_blank">meshoptimizer</a> · <a href="../barlow-license.txt" target="_blank">Barlow</a></p></dialog>
+<dialog id="sharing"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Share this view</h2><p>Anyone with the link can explore the car.</p><div class="copyrow"><input readonly aria-label="Link to this view" id="link"><button id="copy">Copy link</button></div><p class="credits" id="result" role="status"></p></dialog>
+<noscript>Enable JavaScript to explore the car in 3D.</noscript>
+</main></body></html>

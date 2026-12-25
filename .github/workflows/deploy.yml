@@ -1,0 +1,67 @@
+name: Publish Boston Drive
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boston-drive-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || (github.repository == 'acoh64/Boston-Drive' && github.ref == 'refs/heads/main' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:trailer
+      - run: node --test tools/analytics/*.test.mjs
+      - run: node tools/history/history.test.js
+      - name: Check the public files and stamp the release
+        run: |
+          for file in index.html play.js drive.css city.json car.bin asphalt.bin details.bin garage/{index.html,app.js,style.css,highlander.bin}; do
+            test -s "dist/$file"
+          done
+          test -z "$(find dist \( -type l -o -name '.*' \) -print -quit)"
+          printf '%s.%s\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_ATTEMPT" > dist/version.txt
+      - name: Offer optional aggregate counts on the game page
+        if: github.event_name != 'pull_request'
+        env:
+          DISABLE_GAME_COUNTS: ${{ vars.DISABLE_GAME_COUNTS }}
+        run: node tools/analytics/publish.mjs
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.repository == 'acoh64/Boston-Drive' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish the tested build
+        id: publish
+        uses: actions/deploy-pages@v4

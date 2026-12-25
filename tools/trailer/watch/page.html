@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+$meta
+<title>Boston Drive · $cut</title>
+<link rel="icon" type="image/svg+xml" href="$icon">
+<style>$style</style>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</svg>
+<header>
+ <h1><img src="$brand" width="1424" height="224" alt="Boston Drive"></h1>
+ <div class="version">$edition</div>
+ $arrival
+$headerFiles
+ <a class="start" href="$launcher">Play game <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <div class="cinema">
+   <div id="screen">
+    <video id="wide" preload="$preload" playsinline poster="$cover" src="$master" data-save="$wide" aria-label="$cut, widescreen"></video>
+    <video id="phone" preload="$preload" playsinline poster="$tall" src="$upright" data-save="$phone" aria-label="$cut, vertical" hidden></video>
+    <button type="button" id="start" aria-label="Play trailer">
+     <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5v22L27 16z"/></svg>Watch trailer</span>
+    </button>
+    <span id="error" role="alert" hidden>Use Save MP4 to open this cut in your video player.</span>
+   </div>
+   <div class="tools">
+    <div class="modes" role="group" aria-label="Trailer format">
+     <button type="button" aria-pressed="true" data-mode="wide"><i></i>Widescreen <span>1:31</span></button>
+     <button type="button" aria-pressed="false" data-mode="phone"><i></i>Vertical <span>0:52</span></button>
+    </div>
+    <div class="playpoint">
+     <span id="tip">Pause to play a scene</span>
+     <a id="here" hidden data-file="$game" target="_blank" rel="noopener" title="Open this scene in the game in a new tab"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <button id="cc" type="button" aria-label="English captions" aria-pressed="false" title="English captions">CC</button>
+    <a id="save" href="$wide" download aria-label="Save MP4"><svg aria-hidden="true"><use href="#download"/></svg><span>Save MP4</span></a>
+   </div>
+  </div>
+  <aside>
+   <div class="title"><h2 id="title">$heading</h2>$comparison</div>
+   <nav id="chapters" aria-label="Trailer chapters">$chapters</nav>
+  </aside>
+ </section>
+ <section aria-labelledby="explore">
+  <div class="section-head"><h2 id="explore">Jump in</h2>
+   $asideLink
+  </div>
+  <div class="tiles">
+   <a class="scene" href="$game#green=spmnl/e/drive"><img src="$cab" width="768" height="480" alt="">
+    <div><small>Science Park</small><h3>Drive the Green Line</h3>
+    <p>Close the doors with <kbd>E</kbd>. Use <kbd>W</kbd> for power and <kbd>S</kbd> to brake at the next three stops.</p>
+    <svg aria-hidden="true"><use href="#arrow"/></svg></div></a>
+   <a class="scene" href="$game?time=18.41&amp;season=fall#enter=tasty/pool"><img src="$pool" width="900" height="506" alt="">
+    <div><small>Central Square</small><h3>Break at Tasty Burger</h3>
+    <p>Click to aim. Set the power with <kbd>↑</kbd> <kbd>↓</kbd> and press <kbd>Space</kbd> to shoot.</p>
+    <svg aria-hidden="true"><use href="#arrow"/></svg></div></a>
+   <a class="scene" href="$game?time=18.53&amp;season=fall#enter=regina/order"><img src="$pizza" width="900" height="506" alt="">
+    <div><small>North End</small><h3>Order a pie at Regina</h3>
+    <p>Pick a pie with <kbd>1</kbd>–<kbd>4</kbd> at the original Thacher Street shop, then try a shift at the oven.</p>
+    <svg aria-hidden="true"><use href="#arrow"/></svg></div></a>
+  </div>
+ </section>
+ <nav class="places" aria-label="Explore Boston">
+  <strong>Explore Boston</strong>
+  <a href="$game?season=summer&amp;time=14.2#common=walks">Boston Common <span>Ten walks and views</span></a>
+  <a href="$game#enter=santarpios/gallery">Santarpio’s Pizza <span>Browse 29 sports prints</span></a>
+  <a href="$game#play=cbi">Esplanade Regatta <span>Sail on the Charles</span></a>
+ </nav>
+ $feature
+ <nav class="places" aria-label="Cockpit views">
+  <strong>From the cab</strong>
+  <a href="$game?camera=driver&amp;season=fall&amp;time=17.43#charles">Highlander <span>Take the wheel</span></a>
+  <a href="$game?season=fall&amp;time=17.4#red=knncl/cab">Red Line <span>Ride over the Charles</span></a>
+  <a href="$game?season=fall&amp;time=17.4#play=operator">Operate the train <span>Start at Kendall/MIT</span></a>
+ </nav>
+ <nav class="places" aria-label="Drive">
+  <strong>Behind the wheel</strong>
+  <a href="$game?time=16.6&amp;season=fall#-347,493,-1.22">Copley Square <span>Cross the finish line</span></a>
+  <a href="$game#pickups">Newbury Street <span>Double parked</span></a>
+  <a href="$game?time=18.41&amp;season=fall#enter=tasty/order">Tasty Burger <span>Place an order</span></a>
+ </nav>
+ <nav class="places" aria-label="More quick starts">
+  <strong>After hours</strong>
+  <a href="$game?mirror=long#enter=manray/dance">ManRay <span>Long set</span></a>
+  <a href="$game#enter=phoenix/penalties">The Phoenix Landing <span>Eight saves</span></a>
+  <a href="$game#enter=sojuba/pour">SOJUba <span>Pour three drinks</span></a>
+ </nav>
+ $sources
+</main>
+<footer>$footer</footer>
+<script>const subtitles=$subtitles, routes=$routes
+$client</script>
+</body></html>

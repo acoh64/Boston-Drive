@@ -1,0 +1,88 @@
+BOSTON DRIVE    /    OFFLINE DESKTOP EDITION    /    @version
+
+Extract the whole ZIP into a new folder. Open “Start here.html” in a desktop
+browser with WebGL 2. Pick a shortcut or Drive the Highlander to start.
+Allow a moment for the city to load. No server, account or installer is needed.
+
+Keep “@drive” and “@garage” together. You can open the
+game directly if you prefer. G visits the garage to inspect the car.
+
+FIRST DRIVE
+
+The Drives tab starts the Highlander near six scenes. Try Boylston Street
+by day, then use Copley at night to see the same stretch after dark. For
+Double parked, look for flashing hazards on Newbury Street. The people
+outside can change with traffic. Press H to get the driver's attention.
+
+WASD or arrows drive. Space is the handbrake. Drag to look around. C cycles
+between chase, driver’s seat and hood. In the driver’s seat, Shift + Z shows
+or hides your hands. Use M for the map, V for weather, N for night and P to
+pause. Stop and press E to get out. Hold Shift to run. E uses doors and nearby
+activities. Esc steps away. R takes you back to the Highlander from the street.
+
+F turns sound on. Listen for footsteps, birds, the river and street noise.
+Some drivers swear. H honks. T tunes the radio, Shift + T
+switches to Patriots calls, and Y skips a segment.
+
+WALK THE COMMON
+
+Choose On foot in the launcher or press P, then Local picks in the game.
+There are ten starting views. On the Common, press M and choose a green dot.
+Walk there previews a route. Hold Space to follow and Shift to run. E frames
+the view on arrival. Use the X on the directions card to stop following.
+
+FIND A GAME
+
+L opens Places. Pick a picture to enter, Drive for a route, Transit for a train
+or a bus number to ride a bus. B opens Challenges. Switch categories
+with the arrows and choose 1–4. P pauses a challenge or activity. Resume,
+restart or quit from there. In a venue, Esc steps back. Esc also leaves
+the pub machines or karaoke stage.
+
+• Santarpio’s Pizza. Open the sports wall from P, then Local picks. Use
+  the arrows to browse the prints. Esc takes you back to the restaurant.
+
+• Brattle Book Shop. Choose the shop on the Places tab to begin outside
+  among the sale carts. Walk up to a cart and press E. Use Left or Right
+  to switch books, Space to open a book and T to see your next clue.
+  While browsing the carts, 1, 3 and 5 select the price. Find the other
+  three tickets inside, one on each floor. At the second-floor map table,
+  M unfolds a print of Boston with your finds marked. Save the print or
+  collect all six to keep a postcard. Esc closes the reader. J skips a
+  long walk.
+• ManRay. On the dance floor choose H for the long set, then Space.
+  Copy with A, S and D after the demonstration. R replays the moves.
+  The long set has 10–19 moves per round. The regular set has 3–12.
+  H switches sets between rounds. N starts a new set after a clear.
+  Finish either set and keep going with encores up to 32 moves.
+• The Phoenix Landing. Use Q W E for high shots, A D for each side and
+  Z X C for low shots. Press 3 to practice all eight saves without a clock.
+• SOJUba. Try the tower, the Korean menu and the neon photo booth.
+• Try pool at Tasty Burger, build a dry pot at 5 Spices House, or take
+  on MIT Club Tennis. Move with the arrows, aim with WASD and use Space
+  for power. Find tennis in Places. “Meal paid” at 5 Spices House just
+  records a previous order. You can still order another dry pot.
+
+TAKE THE T
+
+Shift + R opens the station menu. Plan trip lets you choose a station and
+a destination, including Places. C changes the view, Enter boards or exits,
+and J advances to the next approach while riding. Follow the transfer
+prompt. At the last stop choose Walk. Hold Space to follow, release at
+crossings and press again when clear. WASD lets you walk freely.
+
+For the Green Line, open Ride the T, pick Green Line, choose a stop, then
+Drive train. Close the doors with E and hold W for power. Ease off before
+the turn and use S for the brakes. Space applies full brakes. Stop in the
+target zone and press E to open the doors. Wait for everyone to board, then
+press E to close. C changes the view and R returns to the Highlander.
+
+Choosing a numbered bus from Places starts a short ride. It boards and
+requests your stop automatically. C changes seats. J boards or advances
+one stop. E cancels or gets off early. Follow the arrows when you arrive.
+
+The city, train schedules, reconstructed interiors and activities are for
+play. Public share links may open an earlier edition. This folder runs
+offline, including sound and graphics. External references and share links
+need a connection. Records can differ by browser and file location.
+Use the game's credits for acknowledgements and source information.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boston Drive · Signals $previous and $current</title>
+<link rel="icon" type="image/svg+xml" href="$icon">
+<style>$style</style>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+ <symbol id="double" viewBox="0 0 24 24"><rect x="1.5" y="5" width="8.5" height="14" rx="1"/><rect x="14" y="5" width="8.5" height="14" rx="1"/></symbol>
+ <symbol id="slider" viewBox="0 0 24 24"><path d="M8 5H2v14h6m8-14h6v14h-6M12 2v20"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+ <symbol id="step" viewBox="0 0 24 24"><path d="M5 5v14l11-7zm14 0v14"/></symbol>
+</svg>
+<header>
+ <img width="1424" height="224" alt="Boston Drive" src="$brand">
+ <div>Signals <b>$previous</b> &amp; <b>$current</b></div>
+ <a href="$watch">Watch the film <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</header>
+<main>
+ <section aria-labelledby="title">
+  <div class="heading">
+   <h1 id="title">Charles Street</h1>
+   <div class="modes" role="group" aria-label="Comparison layout">
+    <button type="button" id="side" aria-pressed="true"><svg><use href="#double"/></svg>Side by side</button>
+    <button type="button" id="wipe" aria-pressed="false"><svg><use href="#slider"/></svg>Wipe</button>
+   </div>
+  </div>
+  <p id="note" aria-live="polite"></p>
+  <div id="picture">
+   <div class="pane"><video id="old" muted playsinline preload="auto" src="$older" aria-label="Previous widescreen cut"></video></div>
+   <div class="pane"><video id="fresh" playsinline preload="auto" src="$newer" aria-label="Revised widescreen cut"></video></div>
+   <button class="track" type="button" id="hearOld" aria-label="Hear Signals $previous" aria-pressed="false"><svg><use href="#volume"/></svg>$previous <span>Previous</span></button>
+   <button class="track" type="button" id="hearNew" aria-label="Hear Signals $current" aria-pressed="true"><svg><use href="#volume"/></svg>$current <span>Revised</span></button>
+   <label id="wipeControl" hidden>
+    <input type="range" id="split" value="50" min="0" max="100" aria-label="Comparison divider">
+    <b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg></b>
+   </label>
+  </div>
+  <p id="warning" role="alert" hidden></p>
+  <div class="deck">
+   <button id="play" type="button" title="Play or pause (Space)">
+    <svg viewBox="0 0 24 24"><path id="symbol" d="M6 3v18l15-9z"/></svg><span id="verb">Play clip</span>
+   </button>
+   <div class="step">
+    <button id="back" type="button" title="Previous frame (←)" aria-label="Previous frame"><svg><use href="#step"/></svg></button>
+    <button id="next" type="button" title="Next frame (→)" aria-label="Next frame"><svg><use href="#step"/></svg></button>
+   </div>
+   <div class="seek"><input type="range" id="scrub" aria-label="Frame in selected scene" step="1"></div>
+   <output id="time" for="scrub"></output>
+   <button id="speed" aria-label="Half speed" aria-pressed="false" title="Switch between full and half speed">1×</button>
+   <button id="mark" type="button" title="Jump to the detail frame"><svg><use href="#target"/></svg>Key frame</button>
+  </div>
+ </section>
+ <nav aria-label="Choose a scene">$shots</nav>
+</main>
+<footer><span>Click a speaker to switch audio.</span><span><kbd>Space</kbd> Play or pause <kbd>←</kbd> <kbd>→</kbd> Step one frame</span></footer>
+<script>$js</script>
+</body>
+</html>

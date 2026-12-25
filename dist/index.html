@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Boston Drive · 2004 Toyota Highlander</title>
+<meta name="description" content="Drive a 2004 Toyota Highlander through Boston, Cambridge and Somerville or open the 3D garage to explore the car.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boston Drive">
+<meta property="og:description" content="Drive a 2004 Highlander, ride the T, and find an open parking spot on Beacon Hill. Play in your desktop browser.">
+<meta property="og:image" content="https://acoh64.github.io/Boston-Drive/trailer/cover.jpg">
+<meta property="og:image:alt" content="Boston Drive with a Highlander and a Red Line train crossing the Charles at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#12202a">
+<link rel="icon" href="drive.svg"><link rel="stylesheet" href="drive.css?v=15.068"><script id="gameSource" src="play.js?v=15.068" defer onerror="this.dataset.failed='true'"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons">
+<symbol id="pace" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M5 13l2-4 5-2 4 6h4m-8-6-2 7 5 3 1 5m-6-8-2 4-4 3"/></symbol>
+<symbol id="way" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 4 21l8-4 8 4z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 21V3H20V15H4"/><path stroke="none" fill="currentColor" d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"/></symbol>
+<symbol id="garage" viewBox="0 0 24 24"><path d="M2 20V8l10-5 10 5v12M5 20v-6l2-4h10l2 4v6m-14-2h14M6 14h12M7 16h1m8 0h1"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 6.8H7L9 4h6l2 2.8h3.5Q22 6.8 22 9v9q0 2-2 2H4q-2 0-2-2V9q0-2.2 1.5-2.2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21.2 14A9.5 9.5 0 0 1 10 2.8 9.5 9.5 0 1 0 21.2 14Z"/><path fill="currentColor" stroke="none" d="m17 1 1.1 3.9L22 6l-3.9 1.1L17 11l-1.1-3.9L12 6l3.9-1.1z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3M17.7 17.7 20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.3 7M3 4v6h6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="bikeIcon" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l4-8 4 8H5m7.5-1L16 8M7 6h3m9 10L15 5h3"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="2.65"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M8 12H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-3M12 15V3M7 8l5-5 5 5"/></symbol>
+<symbol id="dialMark" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0H4zM12 15l5-7M6 12l-1-1m3-4 1 2m4-3v1"/><circle cx="12" cy="15" r="1.4"/></symbol>
+<symbol id="steer" viewBox="0 0 24 24"><path stroke-width="2.5" d="m14 5-7 7 7 7"/></symbol>
+<symbol id="gas" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6v12m4-12v12"/></symbol>
+<symbol id="brake" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 9v6m5-6v6m5-6v6"/></symbol>
+</svg>
+<main id="stage">
+<div id="boot">
+<div class="charles" aria-hidden="true">
+<svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1000" preserveAspectRatio="none">
+<defs>
+ <radialGradient id="arrivalGlow"><stop stop-color="#ffe39b"/><stop offset=".35" stop-color="#ff8d5e" stop-opacity=".78"/><stop offset="1" stop-color="#fa555e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="arrivalSun" x2="0" y2="1"><stop stop-color="#fff5be"/><stop offset="1" stop-color="#ffad58"/></linearGradient>
+ <linearGradient id="arrivalGlass" x2="0" y2="1"><stop stop-color="#59587c"/><stop offset=".7" stop-color="#392f52"/><stop offset="1" stop-color="#32264b"/></linearGradient>
+ <linearGradient id="arrivalStone" x2="0" y2="1"><stop stop-color="#35345a"/><stop offset="1" stop-color="#10243f"/></linearGradient>
+ <linearGradient id="arrivalRiver" x2="0" y2="1"><stop stop-color="#e9856c"/><stop offset=".13" stop-color="#7c4d73"/><stop offset=".46" stop-color="#193256"/><stop offset=".82" stop-color="#0b1d35" stop-opacity=".79"/><stop offset="1" stop-color="#08182b" stop-opacity="0"/></linearGradient>
+ <radialGradient id="arrivalLamp"><stop stop-color="#fffde3"/><stop offset=".12" stop-color="#ffdd99"/><stop offset=".31" stop-color="#ff9832" stop-opacity=".6"/><stop offset="1" stop-color="#ff6e19" stop-opacity="0"/></radialGradient>
+ <pattern id="arrivalWindows" width="38" height="44" patternUnits="userSpaceOnUse">
+  <path fill="#ffb15d" d="M2 0h4v6H2zM10 9h4v6h-4zM25 9h4v6h-4zM33 9h4v6h-4zM2 27h4v5H2zM17 27h4v5h-4zM33 36h4v5h-4z"/>
+  <path fill="#9f7991" d="M10 0h4v6h-4zM17 0h4v6h-4zM2 9h4v6H2zM2 18h4v6H2zM25 18h4v6h-4zM25 27h4v5h-4zM17 36h4v5h-4z"/>
+ </pattern>
+ <pattern id="arrivalBars" width="9" height="13" patternUnits="userSpaceOnUse"><path fill="#191d3b" d="M0 0h3v13H0zM0 0h9v2H0z"/></pattern>
+ <pattern id="arrivalRipples" width="315" height="45" patternUnits="userSpaceOnUse">
+  <path fill="#f7977c" d="M0 8l119-3-47 3zm99 10 165-2-76 3zm75 15 86-2-9 2zm-156 4 103-2-40 3zm215-31 48-2 4 2z"/>
+  <path fill="#0b1e39" d="M30 13l132-2-48 4zm109 11 170-2-56 4zm-120 3 56-2-10 3zm94 13 116 1-89 2zm158-5 40-2-4 3z"/>
+ </pattern>
+ <g id="arrivalGull"><path fill="#2c2547" d="M0 0q13-4 23 6 7-12 22-12-15 5-21 17Q14 2 0 0"/></g>
+ <g id="arrivalCloud">
+  <path fill="#f88379" d="M0 22q22-8 59-8l36-5 13 2q62-31 133-18 51-4 80 9 24-2 52 13l118 4-188 8z"/>
+  <path fill="#ffb383" d="m0 22 387-3 117 1-266 8-162-4zm186 12 189-3-70 5z"/>
+ </g>
+ <g id="arrivalBrick">
+  <path fill="#292646" d="M0 140V13h9V7h18V0h14v7h27v133z"/>
+  <path fill="#594061" d="M53 7h15v133H53z"/>
+  <path fill="url(#arrivalWindows)" d="M3 19h46v121H3z" opacity=".8"/>
+  <path fill="#f79a70" d="M67 8h2v132h-2z"/>
+ </g>
+ <g id="arrivalBlocks">
+  <path fill="#765076" d="M0 140V72h19V47h9v-8h13v8h8v23h26V23h40v55h18V61h12V43h40v21h8V7h16V0h19v7h12v66h26V48h21v92z"/>
+  <path fill="url(#arrivalWindows)" opacity=".5" d="M21 55h25v75H21zM77 28h37v102H77zM148 48h33v89h-33zM196 9h39v121h-39z"/>
+ </g>
+ <g id="arrivalSpan">
+  <path fill="#12213d" d="M0 0h368v43Q184-17 0 43Z"/>
+  <path fill="#38405f" d="M0 2h368v34Q184-20 0 36Z"/>
+  <path fill="url(#arrivalBars)" d="M0 1h368v33Q184-22 0 34Z"/>
+  <path d="M0 39Q184-21 368 39" fill="none" stroke="#141b37" stroke-width="6"/>
+  <path d="M0 41Q184-19 368 41" fill="none" stroke="#ea7866" stroke-width="2"/>
+ </g>
+ <g id="arrivalTower">
+  <path fill="#16223e" d="M-25 5h50l2 23 14 10 1 26 12 10 2 11H-56l2-11 12-10 1-26 14-10z"/>
+  <path fill="#3e3655" d="M-33 37H6v33l-17 8h-33l11-13z"/>
+  <path fill="#a95d65" d="M-42 39h2v26l-12 11h-2l11-13z"/>
+  <path fill="url(#arrivalStone)" d="M-31 15l5-17 7-5 2-80h34l2 80 7 5 5 17z"/>
+  <path fill="#5e4866" d="M-18-85h14v78l-16 5z"/>
+  <path fill="#df8167" d="M-18-85h3l-2 78-8 5 6-6z"/>
+  <path fill="#171f3d" d="M-23-85h46v-7h-3v-28l-6-8H-14l-6 8v28h-3z"/>
+  <path fill="#e8876b" d="M-23-88h44v2h-44zm3-32h3v28h-3z"/>
+  <path fill="#ffbf6c" d="M-14-94v-17a3 3 0 0 1 6 0v17zm11 0v-17a3 3 0 0 1 6 0v17zm11 0v-17a3 3 0 0 1 6 0v17z"/>
+  <path fill="#1a2742" d="M-24-118l2-7 5-4q14-8 15-24h4q1 16 15 24l5 4 2 7z"/>
+  <path fill="#5d576d" d="M0-150q-4 19-17 23h11z"/>
+  <path fill="#ffa372" d="M-22-124h42v2h-42zM-1-155v-7h2v7z"/>
+  <path fill="#111a32" d="M-26 0h52v5h-52zM-39 34h78v6h-78z"/>
+  <circle cy="-45" r="9" fill="#131d39"/><circle cx="-2" cy="-46" r="6" fill="#584865"/>
+ </g>
+ <g id="arrivalWheel">
+  <rect x="-4" y="27" width="8" height="10" rx="2" fill="#10192d"/>
+  <circle cy="31" r="5" fill="#11182c"/>
+ </g>
+ <g id="arrivalCoach">
+  <path fill="#172138" d="M0 9h192v10h-192zm10 11h173v13H10zM40-3h30v6H40zm86 0h30v6h-30z"/>
+  <use href="#arrivalWheel" x="35"/><use href="#arrivalWheel" x="48"/><use href="#arrivalWheel" x="145"/><use href="#arrivalWheel" x="158"/>
+  <rect x="2" width="188" height="31" rx="3" fill="#fff1cd"/>
+  <path fill="#f02b30" d="M2 14h188v13H2z"/>
+  <path fill="#9f1128" d="M3 23h186v4H3z"/>
+  <path fill="#1c253d" d="M6 5h9v12H6zm12 0h38v12H18zm57 0h35v12H75zm54 0h37v12h-37zm57 0h-6v12h6z"/>
+  <path fill="#facc78" d="M7 7h7v8H7zm13 0h12v7H20zm15 0h9v8H35zm11 0h8v6h-8zm31 0h10v8H77zm13 0h8v7h-8zm11 0h7v5h-7zm30 0h8v7h-8zm10 0h11v8h-11zm13 0h10v8h-10z"/>
+  <path fill="#3a3549" d="M58 4h15v25H58zm54 0h15v25h-15zm56 0h10v25h-10z"/>
+  <path fill="#ea8463" d="M60 6h4v11h-4zm7 0h4v11h-4zm47 0h4v11h-4zm7 0h4v11h-4zm49 0h6v11h-6z"/>
+  <path fill="#27233b" d="M26 16v-6h3v6zm13 0v-4h4v4zm56 0V9h4v7zm44 0v-5h6v5zm15 0v-5h3v5z"/>
+  <circle cx="22" cy="21" r="4" fill="white"/><path stroke="#0b1226" stroke-width="1.6" d="M19.5 19.5h5M22 20v4"/>
+ </g>
+ <g id="arrivalLight"><path fill="#0b162c" d="M-2 0h4v-55l3-4v-10H2l-2-6-2 6h-3v10l3 4z"/><circle cy="-64" r="28" fill="url(#arrivalLamp)"/><path fill="#fff2bd" d="M-3-67h6v7h-6z"/></g>
+ <g id="arrivalDinghy">
+  <path fill="#ffcb83" opacity=".35" d="M-41 6h72l-28 3h-36zm14 6h47l8 2h-58zm17 4h27l-8 2h-35zm-7 6H9l-6 1h-25zm-5 4H3l11 1h-32z"/>
+  <path fill="#ffd290" opacity=".71" d="M-87 5l59-4-8 3zm106-4 45 2-30 1z"/>
+  <path fill="#161e39" d="M-40-6Q-2-2 41-7L31 0h-58zM1-6v-92h2v92z"/>
+  <path fill="#fff1c3" d="M0-96v82h-38z"/>
+  <path fill="#ffc886" d="M6-82l27 68H6z"/>
+  <path fill="#ee6244" d="M0-66v19h-21l9-19zM3-99l-17 4 17 1z"/>
+  <path fill="#a14359" d="M-43 1h86l-25 2h-38zm5 5h53l-19 2z"/>
+ </g>
+</defs>
+<!-- Late sun on the Back Bay. -->
+<g fill="#ffefcd" opacity=".65">
+ <path d="m655 149 1-6 1 6 6 1-6 1-1 6-1-6-6-1zm1010-51 1-5 1 5 5 1-5 1-1 5-1-5-5-1z"/>
+ <circle cx="780" cy="85" r="1.6"/><circle cx="558" cy="117" r="1.8"/><circle cx="448" cy="162" r="1.7"/><circle cx="730" cy="232" r="1.5"/>
+ <circle cx="1361" cy="68" r="1.1"/><circle cx="1578" cy="176" r="1.65"/><circle cx="1792" cy="151" r="1.8"/><circle cx="2080" cy="62" r="1.4"/><circle cx="176" cy="133" r="1.5"/>
+</g>
+<ellipse cx="1496" cy="514" rx="708" ry="493" fill="url(#arrivalGlow)"/>
+<circle cx="1496" cy="499" r="147" fill="url(#arrivalSun)"/>
+<g opacity=".76">
+ <use href="#arrivalCloud" transform="translate(-105 266) scale(2 .97)"/>
+ <use href="#arrivalCloud" transform="translate(520 334) scale(1.06 .39)"/>
+ <use href="#arrivalCloud" transform="translate(1624 207) scale(2 .75)"/>
+ <use href="#arrivalCloud" transform="translate(1435 390) scale(2.33 .49)"/>
+ <use href="#arrivalCloud" transform="translate(738 455) scale(1.7 .63)"/>
+ <use href="#arrivalCloud" transform="translate(1020 513) scale(2 .36)"/>
+</g>
+<path fill="#ffcea2" opacity=".72" d="M182 320l338-5 164 3-194 3zm825 161 377-6 104 1-115 6zm613-210 348-4-190 6zm-373 242 303-3-93 5z"/>
+<g class="arrival-gulls">
+ <use href="#arrivalGull" transform="translate(1409 315) scale(.72)"/>
+ <use href="#arrivalGull" transform="translate(1479 267) scale(1.2)"/>
+ <use href="#arrivalGull" transform="translate(1542 297) scale(.82)"/>
+ <use href="#arrivalGull" transform="translate(863 369) scale(.76)"/>
+ <use href="#arrivalGull" transform="translate(814 338) scale(.44)"/>
+</g>
+<!-- Financial District, Custom House, Beacon Hill, Back Bay. -->
+<g opacity=".74">
+ <use href="#arrivalBlocks" x="-65" y="478"/><use href="#arrivalBlocks" x="186" y="463"/>
+ <use href="#arrivalBlocks" x="470" y="429"/><use href="#arrivalBlocks" x="719" y="472"/>
+ <use href="#arrivalBlocks" x="1006" y="498"/><use href="#arrivalBlocks" x="1285" y="482"/>
+ <use href="#arrivalBlocks" x="1563" y="472"/><use href="#arrivalBlocks" x="1841" y="452"/>
+ <use href="#arrivalBlocks" x="2126" y="410"/>
+</g>
+<path fill="url(#arrivalGlass)" d="M0 610V437H161v81h66V329h43v-17h49v17h31v163h66V376h75v104h80v-57h54v-29h71v133h99v-50h100v97h30v-34h141v36h257v-39h161v52h98V431h60v101H1751V395h102v88H1947V344h115v111H2130V299h92v74H2400v237z"/>
+<path fill="url(#arrivalBars)" opacity=".63" d="M227 329h123v190H227zM417 376h72v150h-72zM625 394h71v151h-71zM795 477h100v64H795zM1751 395h102v161h-102zM1947 344h115v176h-115zM2130 299h92v184h-92z"/>
+<path fill="url(#arrivalWindows)" d="M242 341h80v165h-80zM426 385h54v140h-54zM631 412h53v100h-53zM813 486h78v56h-78zM1753 411h98v127h-98zM1961 351h83v173h-83zM2150 324h57v149h-57z"/>
+<g transform="translate(744 431)">
+ <path fill="#332748" d="M-28 166V44h7V19l-3-7 8-6v-39L-5-54l5-30 5 30 11 21V6l8 6-3 7v25h7v122z"/>
+ <path fill="#935468" d="M7-36l9 5V6l-9-3zM9 20h12v20H9zm4 28h15v88H13z"/>
+ <path fill="url(#arrivalWindows)" d="M-20 53h30v89h-30z"/>
+ <path fill="#ff9267" d="M-22 13h45v3h-45zm2 30h47v3h-47zM0-79l5 25 11 21-9-3z"/>
+ <circle cx="-5" cy="-15" r="10" fill="#ffdc89"/><path stroke="#382741" stroke-width="2" d="M-5-23v8l6 3"/>
+</g>
+<g transform="translate(1160 536)">
+ <path fill="#ac5058" d="M-51 36h102v35h-102zM-41 5h82v39h-82z"/>
+ <path fill="#fdab42" d="M-40 5a40 40 0 0 1 80 0zM-5-29v-14l5-9 5 9v14z"/>
+ <path fill="#ffdf80" d="M-5-34Q32-31 38 3H13q0-25-18-37"/>
+ <path stroke="#ffe2a5" stroke-width="4" d="M-42 6h84m-76 4v21m11-21v21m11-21v21m11-21v21M10 10v21m11-21v21m11-21v21"/>
+</g>
+<g transform="translate(1635 313)">
+ <path fill="#283051" d="M-89 258V82L7 33l66 30v209z"/>
+ <path fill="#4d4165" d="M7 33v246l66-7V63z"/>
+ <path fill="#985167" d="M-89 82L7 33v4l-96 49zm0 5 94-48v20l-94 45z"/>
+ <path fill="url(#arrivalBars)" opacity=".42" d="M-89 92L4 45v210h-93zM10 37l63 26v200H10z"/>
+ <path fill="url(#arrivalWindows)" opacity=".54" d="M-86 114h85v145h-85zM12 78h59v157H12z"/>
+ <path stroke="#ffac79" stroke-width="2" d="M-88 83V244"/>
+</g>
+<g transform="translate(1896 264)">
+ <path fill="#2c2c4d" d="M-49 285V0h10v-15h26v-12h26v12h25V0h10v286z"/>
+ <path fill="#222849" d="M-32 4h80v276h-80z"/>
+ <path stroke="#242442" stroke-width="4" d="M0-24v-89m9 104v-46m21 52v-28m-64 28v-30"/>
+ <circle class="arrival-beacon" cy="-113" r="3" fill="#ff6558"/>
+ <path fill="#815169" d="M-49 0h15v269h-15z"/>
+ <path fill="url(#arrivalBars)" d="M-46 28h93v255h-93z"/>
+ <path fill="url(#arrivalWindows)" d="M-44 31h89v221h-89z"/>
+ <path fill="#feb65c" d="M-49 23h96v3h-96zM-49 0h3v223h-3z"/>
+ <path stroke="#ffdf96" stroke-width="3" stroke-dasharray="5 2" d="M-31 12h68"/>
+</g>
+<path fill="#323052" d="M0 622V548H250v-30h285v2h219v56h135v-18h162v-22h46v42h142v-29h156v-22h120v31h186v-93h74v92h230v-32h211v-40h196v137z"/>
+<g>
+ <use href="#arrivalBrick" transform="translate(0 480) scale(1.6)"/>
+ <use href="#arrivalBrick" transform="translate(103 503) scale(1.25)"/>
+ <use href="#arrivalBrick" transform="translate(176 464) scale(1.55)"/>
+ <use href="#arrivalBrick" transform="translate(267 535) scale(1.16)"/>
+ <use href="#arrivalBrick" transform="translate(310 475) scale(1.44)"/>
+ <use href="#arrivalBrick" transform="translate(399 505) scale(1.45)"/>
+ <use href="#arrivalBrick" transform="translate(493 457) scale(1.48)"/>
+ <use href="#arrivalBrick" transform="translate(577 494) scale(1.15)"/>
+ <use href="#arrivalBrick" transform="translate(649 528) scale(1.44)"/>
+ <use href="#arrivalBrick" transform="translate(795 511) scale(1.08)"/>
+ <use href="#arrivalBrick" transform="translate(864 532) scale(1.03)"/>
+ <use href="#arrivalBrick" transform="translate(936 567) scale(1.03)"/>
+ <use href="#arrivalBrick" transform="translate(1051 538) scale(0.95)"/>
+ <use href="#arrivalBrick" transform="translate(1234 550) scale(0.95)"/>
+ <use href="#arrivalBrick" transform="translate(1310 521) scale(0.97)"/>
+ <use href="#arrivalBrick" transform="translate(1424 537) scale(1.11)"/>
+ <use href="#arrivalBrick" transform="translate(1499 569) scale(0.82)"/>
+ <use href="#arrivalBrick" transform="translate(1598 523) scale(1.35)"/>
+ <use href="#arrivalBrick" transform="translate(1694 510) scale(1.28)"/>
+ <use href="#arrivalBrick" transform="translate(1773 535) scale(1.35)"/>
+ <use href="#arrivalBrick" transform="translate(1862 542) scale(1.27)"/>
+ <use href="#arrivalBrick" transform="translate(1936 539) scale(1.32)"/>
+ <use href="#arrivalBrick" transform="translate(2024 464) scale(1.53)"/>
+ <use href="#arrivalBrick" transform="translate(2113 483) scale(1.34)"/>
+ <use href="#arrivalBrick" transform="translate(2193 529) scale(1.42)"/>
+ <use href="#arrivalBrick" transform="translate(2271 499) scale(1.25)"/>
+ <use href="#arrivalBrick" transform="translate(2315 445) scale(1.34)"/>
+</g>
+<!-- Water and the two mirrored arches under the crossing. -->
+<path fill="url(#arrivalRiver)" d="M0 638h2400v287H0z"/>
+<path fill="#201e40" opacity=".55" d="M0 672h2400v8H0zM946 701h112l-5 24-36 9 19 15-40-2-21-17-17-2zm373 0h115l-22 26-38 11 26 5-24 17-38-16 23-8-36-11z"/>
+<path fill="url(#arrivalRipples)" d="M0 677h2400v112H0z" opacity=".57"/>
+<path class="arrival-sparkle" fill="#ffce82" d="m1472 660 158 2-108 2zm-96 8 218 2-77 4zm107 10 112-2-21 4zm-61 7 102 3-147 1zm98 9 71 1-141 3zm-60 9 48 2-117 1zm-12 9 139 2-63 2zm14 10 83-1-47 3zm-46 9 67 3-123-1zm52 12 155-1-86 3zm27 14 51-1-14 3z"/>
+<path fill="#eca078" opacity=".62" d="m800 709 73-3 71 3zm-94 9 109 3-146 1zm-52 13 264 3-127 1zm429-30 164-1-97 3zm-45 12 220 1-60 2zm281-27-209 2 155 2zm-130 42 53 2-112 3zm488-10 202-4-42 5zm-64 15 163-1-60 4zm69 15 93 3-121-1z"/>
+<g transform="translate(0 621)">
+ <path fill="#14203b" d="M0-7h2400v15H0z"/>
+ <path fill="#e67257" d="M0 0h2400v2H0z"/>
+ <use href="#arrivalSpan" x="-456" y="7"/>
+ <use href="#arrivalSpan" x="-88" y="7"/>
+ <use href="#arrivalSpan" x="280" y="7"/>
+ <use href="#arrivalSpan" x="648" y="7"/>
+ <use href="#arrivalSpan" x="1016" y="7"/>
+ <use href="#arrivalSpan" x="1384" y="7"/>
+ <use href="#arrivalSpan" x="1752" y="7"/>
+ <use href="#arrivalSpan" x="2120" y="7"/>
+ <g fill="#15203b"><path transform="translate(-88)" d="M-25 0h50v18l-6 12v28l13 8v9h-64v-9l13-8V30l-6-12z"/><path transform="translate(280)" d="M-25 0h50v18l-6 12v28l13 8v9h-64v-9l13-8V30l-6-12z"/><path transform="translate(648)" d="M-25 0h50v18l-6 12v28l13 8v9h-64v-9l13-8V30l-6-12z"/><path transform="translate(1752)" d="M-25 0h50v18l-6 12v28l13 8v9h-64v-9l13-8V30l-6-12z"/><path transform="translate(2120)" d="M-25 0h50v18l-6 12v28l13 8v9h-64v-9l13-8V30l-6-12z"/></g>
+ </g>
+</svg>
+<div class="arrival-train">
+ <svg viewBox="0 -66 2400 75" preserveAspectRatio="none" focusable="false">
+ <g id="arrivalRedLine">
+  <use href="#arrivalCoach" x="0" y="-38"/>
+  <use href="#arrivalCoach" x="192" y="-38"/>
+  <use href="#arrivalCoach" x="384" y="-38"/>
+  <use href="#arrivalCoach" x="576" y="-38"/>
+  <use href="#arrivalCoach" x="768" y="-38"/>
+  <use href="#arrivalCoach" x="960" y="-38"/>
+  <path fill="#121c34" d="M1145-34h4v17h-8z"/><circle cx="1150" cy="-16" r="30" fill="url(#arrivalLamp)"/><circle cx="1150" cy="-16" r="3" fill="#ffffdd"/>
+ </g>
+ </svg>
+</div>
+<div class="arrival-train returning">
+ <svg viewBox="0 -66 2400 75" preserveAspectRatio="none" focusable="false">
+  <use href="#arrivalRedLine" transform="translate(1200 0) scale(-1 1)"/>
+ </svg>
+</div>
+<svg viewBox="0 0 2400 1000" preserveAspectRatio="none" focusable="false">
+<g transform="translate(0 621)">
+ <path fill="url(#arrivalBars)" d="M0-11h2400v13H0z"/>
+ <path fill="#15213b" d="M0-12h2400v3H0zM0 3h2400v6H0z"/>
+ <use href="#arrivalLight" x="96"/>
+ <use href="#arrivalLight" x="280"/>
+ <use href="#arrivalLight" x="464"/>
+ <use href="#arrivalLight" x="648"/>
+ <use href="#arrivalLight" x="832"/>
+ <use href="#arrivalLight" x="1016"/>
+ <use href="#arrivalLight" x="1200"/>
+ <use href="#arrivalLight" x="1384"/>
+ <use href="#arrivalLight" x="1568"/>
+ <use href="#arrivalLight" x="1752"/>
+ <use href="#arrivalLight" x="1936"/>
+ <use href="#arrivalLight" x="2120"/>
+ <use href="#arrivalLight" x="2304"/>
+ <use href="#arrivalTower" x="1016"/><use href="#arrivalTower" x="1384"/>
+</g>
+<g transform="translate(735 735) scale(.66)"><use class="arrival-sail" style="--phase:-8.2s" href="#arrivalDinghy"/></g>
+<g transform="translate(877 712) scale(-.38 .38)"><use class="arrival-sail" style="--phase:-4.1s" href="#arrivalDinghy"/></g>
+<g transform="translate(1547 751) scale(-1.19 1.19)"><use class="arrival-sail" style="--phase:-10.4s" href="#arrivalDinghy"/></g>
+<g transform="translate(1833 708) scale(.49)"><use class="arrival-sail" style="--phase:-15.6s" href="#arrivalDinghy"/></g>
+<g transform="translate(445 757) scale(-1.4 1.4)"><use class="arrival-sail" style="--phase:-20.7s" href="#arrivalDinghy"/></g>
+</svg>
+</div>
+<div class="logo"><img src="boston-drive.svg" alt="Boston Drive" width="1000" height="725" fetchpriority="high" draggable="false"></div>
+<div class="arrival-readout">
+ <div class="arrival-track" id="arrivalTrack">
+  <progress id="progress" max="100" value="5" aria-label="Loading Boston Drive"></progress>
+  <div class="arrival-fill" aria-hidden="true"></div>
+  <div class="arrival-marker" id="arrivalMarker" aria-hidden="true">
+  <svg class="arrival-car" aria-hidden="true" viewBox="0 0 180 66" focusable="false">
+   <defs>
+    <linearGradient id="arrivalPaint" x2="0" y2="1"><stop stop-color="#d1d5d8"/><stop offset=".29" stop-color="#778ca1"/><stop offset=".5" stop-color="#3d546e"/><stop offset=".55" stop-color="#8095a8"/><stop offset="1" stop-color="#253953"/></linearGradient>
+    <g id="arrivalRim"><circle r="11" fill="#091325" stroke="#283b54"/><circle r="7" fill="#526783" stroke="#ffecd5" stroke-width="1.5"/><path class="arrival-spokes" stroke="#d7dce4" stroke-width="2.7" d="M0 0v-6m0 6 5.7-1.8M0 0l3.5 5M0 0l-3.5 5M0 0l-5.7-1.8"/></g>
+    <linearGradient id="arrivalBeam"><stop stop-color="#ffe296" stop-opacity=".8"/><stop offset="1" stop-color="#ffb22c" stop-opacity="0"/></linearGradient>
+   </defs>
+   <path fill="#fff0cb" d="M17 8h3V5h62v3h3v3H17z"/>
+   <path fill="url(#arrivalPaint)" stroke="#c2cbd7" stroke-width="1.5" d="M7 27 10 12Q13 9 19 9l60-.5q9 0 15 4l22 15q19 2 24 6l2 7 2 2v9l-11 2H9l-6-3v-9l3-2z"/>
+   <path fill="#10203c" d="M12 26l2-13h32l-1 13zm37 0 1-13h19v13zm24 0V13h8q6 0 11 4l14 10z"/>
+   <path fill="#405577" d="m13 25 2-11h24zm37 0 1-11h15zm24 0V14h8l6 2z"/>
+   <path fill="#101e34" d="M104 24h6l3 5h-10zm-61 7h6v2h-6zm33 0h6v2h-6z"/>
+   <path fill="#fc5440" d="M6 27h6v12H6Z"/><path stroke="#fdf1d5" d="M15 42h112"/>
+   <path fill="#21344a" d="M3 46h12a15 14 0 0 1 28 0h57a15 14 0 0 1 28 0h16v6H4z"/>
+   <path fill="url(#arrivalBeam)" d="m138 36 42-9v27l-42-13z"/>
+   <path fill="#ffe896" d="M130 35h10l2 6h-10z"/><path fill="#faad37" d="M128 35h4l1 6h-4z"/>
+   <use href="#arrivalRim" x="29" y="52"/><use href="#arrivalRim" x="114" y="52"/>
+  </svg>
+  </div>
+ </div>
+ <div class="arrival-label">
+  <div id="status" role="status">Loading Boston Drive…</div>
+  <span id="arrivalAmount" aria-hidden="true">5%</span>
+ </div>
+ <small id="bootInfo">Starting up</small>
+ <button id="retry" hidden>Try again</button>
+</div>
+</div>
+<script id="loadingSupport">
+/* This control also works when the main game script never arrives. */
+(()=>{
+ const source=document.getElementById('gameSource')
+ if(!source)return
+ const boot=document.getElementById('boot'),retry=document.getElementById('retry')
+ function help(failed){
+  if(boot.dataset.started||boot.hidden)return
+  document.getElementById('status').textContent=failed?'Boston Drive couldn’t start. Check your connection and try again.':'Still waiting for the game. You can wait or try again.'
+  document.getElementById('bootInfo').textContent=failed?'Loading interrupted':'Taking longer than usual'
+  retry.onclick=()=>location.reload()
+  retry.hidden=false
+ }
+ source.addEventListener('error',()=>help(true))
+ source.addEventListener('load',()=>help(true))
+ if(source.dataset.failed)help(true)
+ setTimeout(()=>{if(retry.hidden)help(false)},24000)
+})()
+</script>
+<div id="hud" hidden>
+<header><div class="identity"><div class="logo"><img src="boston-drive-hud.svg" alt="Boston Drive" width="1424" height="224" draggable="false"></div><div id="driverName">2004 Toyota Highlander</div></div>
+<button class="glass gps" id="street" aria-label="Open city map"><svg><use href="#pin"/></svg><span id="road">Boston</span><b id="heading">NE</b></button>
+<div id="actions">
+<button id="quitCurrent" class="glass" title="Quit challenge and return to free play" hidden><svg aria-hidden="true"><use href="#exit"/></svg>Quit challenge</button>
+<button id="toGarage" title="Explore the Highlander (G)" aria-label="3D garage"><svg><use href="#garage"/></svg><span>Garage</span></button>
+<button class="circle" title="Change camera (C)" id="view" aria-label="Change camera"><svg><use href="#camera"/></svg></button>
+<button class="circle" id="skyPicker" title="Time and weather (V)" aria-label="Time and weather"><svg viewBox="0 0 24 24"><path d="M6 19a4 4 0 1 1 .5-8A6 6 0 0 1 18 10a4.5 4.5 0 0 1 0 9H6ZM4 8a4 4 0 0 1 7-3M2 2l1 1m4-2v1M1 6h1"/></svg></button>
+<button class="circle" title="Switch to night (N)" id="night" aria-label="Night driving" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+<button class="circle" title="City sound and driver voices (F)" id="audio" aria-label="Toggle sound" aria-pressed="false"><svg><use href="#muted"/></svg></button>
+<button class="circle" title="Return to road (R)" id="recover" aria-label="Return to road"><svg><use href="#reset"/></svg></button>
+<button class="circle" title="Pause & controls (P)" id="menu" aria-label="Pause and controls"><svg><use href="#pause"/></svg></button>
+</div></header>
+<button class="glass" id="games" aria-label="Challenges" title="Challenges (B)"><svg><use href="#flag"/></svg>Challenges</button>
+<button id="openPlaces" aria-label="Places" class="glass" title="Go inside or get directions (L)"><svg><use href="#pin"/></svg>Places<kbd>L</kbd></button>
+<button id="rideT" aria-label="Ride the T" class="glass" hidden title="Ride the T (Shift R)"><b class="tRoundel">T</b> Ride the T</button>
+<button class="glass" id="walkMap" title="City map (M)" aria-label="City map"><svg><use href="#map"/></svg>City map<kbd>M</kbd></button>
+<button id="getOut" class="glass" title="Get out of the Highlander (E)"><svg><use href="#pace"/></svg>Get out<kbd>E</kbd></button>
+<aside id="pumpStop" hidden aria-label="Gas pump">
+  <div id="pumpName"></div>
+  <strong id="pumpGoal"></strong>
+  <div><b id="pumpValue"></b><span id="pumpVolume"></span></div>
+  <span id="pumpResult" role="status"></span>
+  <button id="pumpControl"><kbd>Enter</kbd>Start pump</button>
+</aside>
+<section id="walkPanel" hidden aria-label="Explore on foot">
+<div id="walkLoc"><strong id="walkPlace"></strong>
+<button id="walkReturn" title="Return to car (R)"><svg id="bearing"><use href="#way"/></svg>Highlander <b id="walkRange"></b></button>
+<button id="pubBearing" hidden><svg><use href="#way"/></svg>Beacon Hill Pub <b id="pubMeters"></b></button>
+<button id="toStreet">Exit to Charles St ↗</button></div>
+<aside id="cycleInfo" hidden aria-label="Bike trip">
+<div><b id="cycleSpeed">0</b> MPH</div>
+<div><span id="cycleTrip">0.00 mi</span> · <span id="cycleGrade">0%</span></div>
+<div><i id="cyclePower"></i></div>
+</aside>
+<aside id="routeCard" aria-label="Bus service" hidden>
+<div><b id="routeBadge"></b><strong id="routeEnd"></strong></div>
+<div><span id="routeState"></span><span id="routeMeters"></span></div>
+<ol id="routeStops"><li></li><li></li><li></li></ol>
+<section id="routeGoal" aria-live="polite" hidden><small id="routeCount"></small><strong id="routeVenue"></strong><span id="routeWalk"></span></section>
+</aside>
+<div id="walkBottom">
+<div id="walkChoice"><button id="walkAction"><kbd>E</kbd><span id="walkLabel"></span></button>
+<button id="otherLine" hidden><kbd>Enter</kbd><span></span></button>
+<button id="walkSkip" hidden><kbd>J</kbd><span>Skip walk</span></button></div>
+<span id="walkHelp"></span>
+<nav id="roomDeck" aria-label="Things to do inside" hidden></nav>
+<nav id="pubDeck" aria-label="Walk to an activity"></nav>
+</div>
+<div id="walkStick" aria-label="Drag to walk"><div id="stickThumb"></div></div>
+</section>
+<div id="threshold"></div>
+<section id="marine" aria-label="On the water" hidden>
+ <canvas id="binnacle" width="448" height="448" aria-label="Wind direction, knots and sail trim"></canvas>
+ <div id="sightLine" class="glass">
+  <span class="guideDial"><svg id="sightArrow" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3 28 27 16 22 4 27Z"/></svg></span>
+  <strong id="sightPrompt"></strong><span id="sightRange"></span>
+ </div>
+ <div id="craftPanel"><span id="craft"></span><button id="sailAction" class="glass"><span id="sailLabel">Free sail</span> <kbd>E</kbd></button></div>
+ <div id="waterHelp" class="glass"></div>
+</section>
+<canvas id="jobGauge" class="glass" width="600" height="214" aria-hidden="true" hidden></canvas>
+<button id="jobTip" class="glass" hidden><kbd id="jobKey"></kbd><span id="jobText"></span></button>
+<button id="mission" title="Challenge options (B)" hidden><span><strong id="objective"></strong><span id="instruction"></span></span><span id="clock"></span><span id="track"><i id="meter"></i><b id="rival" hidden>T</b></span></button>
+<div id="count" hidden></div>
+<section id="tabletop" aria-label="Place activities" hidden></section>
+<div id="activityActions">
+<button class="glass" id="pauseActivity" aria-label="Pause activity" title="Pause activity (P)"><svg><use href="#pause"/></svg></button>
+<button class="glass" id="stepAway" hidden><svg><use href="#exit"/></svg><span>Leave activity</span><kbd>Esc</kbd></button>
+</div>
+<div id="dialogue" class="glass" role="status" hidden><b></b><span></span></div>
+<section id="rapidBar" class="glass" hidden aria-label="Train ride">
+<div class="rNotice"><b id="rService"></b><strong id="rStop"></strong><span id="rNote"></span></div>
+<div class="rActions">
+<button id="rBoard" data-rail="Enter">Board</button>
+<button id="rNext" data-rail="KeyJ" title="Jump to the approach (J)">Next stop</button>
+<button id="rEye" data-rail="KeyC">View</button>
+<button id="rFlip" data-rail="KeyX">Turn</button>
+<button id="rOutside" data-rail="KeyE" title="Walk outside (E)">Street</button>
+<button id="rTransfer" data-rail="transfer" title="Transfer upstairs at Park Street">Green Line</button>
+<button data-rail="menu" title="Ride the T (Shift R)">Stations</button>
+<button data-rail="KeyR" title="Drive the Highlander nearby (R)">Drive</button>
+</div></section>
+<section id="shiftPanel" class="glass" hidden aria-label="Train controls">
+<div class="sLine"><b id="sLeg"></b><strong id="sScore"></strong></div>
+<strong id="sTitle"></strong>
+<div id="sData"><div><b id="sSpeed"></b>mph</div><div><b id="sLimit"></b>Limit</div><div><b id="sGap"></b>To stop</div></div>
+<div id="sPlot"><i></i><b></b></div>
+<div id="sGuide"><kbd id="sKey"></kbd><strong id="sHint"></strong></div>
+<div class="sKeypad"><span>W Power</span><span>S Brake</span><span>Space Hard brake</span></div>
+<div class="rActions"><button data-rail="KeyE">E Doors</button><button data-rail="KeyC">C View</button><button data-rail="retry">Restart</button><button data-rail="KeyR">Exit</button></div>
+</section>
+<section id="railBar" class="glass" hidden aria-label="Green Line train">
+<button id="railBadge" disabled></button><div><span id="railBound"></span><strong id="railName"></strong></div>
+<button id="railBoard" title="Ride or return to platform (Enter)">Ride train</button>
+<button id="railNext" title="Jump to the next stop (J)" hidden>Next stop</button>
+<button id="railSide" hidden title="Change window (X)">Other window</button>
+<button id="railCamera" title="Change view (C)">Other side</button>
+<button id="railStreet" title="Walk outside the station (E)" hidden>Street</button>
+<button id="railChange" hidden>Red Line</button>
+<button id="railMenu" title="Stations (Shift+G)">Stations</button>
+<button id="railReturn" title="Return to the Highlander (R)">Drive</button>
+</section>
+<section id="radioChip" class="glass" hidden aria-label="Car radio">
+<button id="radioOff" title="Turn off The Rotary (T)" aria-label="Turn off radio"><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg></button>
+<div><b id="radioTopic">The Rotary</b><span id="radioTitle"></span></div>
+<button id="patsChip" title="Play only Patriots calls (Shift+T)">Pats</button>
+<button id="radioSkip" title="Next show (Y)" aria-label="Next show"><svg viewBox="0 0 24 24"><path d="M4 5v14l11-7zM19 5v14"/></svg></button>
+</section>
+<div id="bark" hidden role="status"><span id="speaker" aria-hidden="true"></span><span id="driver"></span><strong id="yell"></strong></div>
+<div id="crossing" hidden role="status">Watch for pedestrians</div>
+<button class="circle" id="beep" aria-label="Honk" title="Honk (H)"><svg><use href="#volume"/></svg></button>
+<button id="handbrake" class="circle" data-hold="Space" aria-label="Handbrake" title="Handbrake"><svg viewBox="0 0 24 24"><path d="M5 4Q-2 12 5 20M19 4Q26 12 19 20M12 8v5m0 3v.1"/><circle cx="12" cy="12" r="7"/></svg></button>
+<button id="nav" class="glass" hidden><span id="goal"></span><strong id="distance"></strong></button>
+<button id="radar" aria-label="Open city map" title="City map (M)"><canvas id="mini" width="432" height="432"></canvas><span><svg><use href="#map"/></svg></span></button>
+<button id="attitude" class="glass" title="Trip report (I)" aria-label="Masshole Meter and trip report">
+ <span id="temperLabel">Masshole Meter</span><b id="degree">0</b>
+ <i class="band"><i id="rating"></i></i><span id="reputation"></span>
+</button>
+<div id="dial"><svg class="blinker lhs" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 10 14 0v5h15v10H14v5Z"/></svg><svg class="blinker rhs" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 10 14 0v5h15v10H14v5Z"/></svg><canvas id="ticks" width="460" height="460"></canvas><div id="numbers"><div id="velocity">0</div><div id="units">MPH</div></div><div id="shift"><b id="gear">D</b> <span id="trip">0.0 MI</span></div></div>
+<div id="hint" class="glass"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Drive</div><div><kbd>Space</kbd>Handbrake</div><div><kbd>M</kbd>Map</div><div class="soundHint"><kbd>F</kbd>Sound</div><div class="soundHint"><kbd>T</kbd>Radio</div></div>
+<div id="touch"><div><button data-hold="KeyA" aria-label="Steer left"><svg><use href="#steer"/></svg></button><button data-hold="KeyD" aria-label="Steer right"><svg style="transform:rotate(180deg)"><use href="#steer"/></svg></button></div>
+<div><button data-hold="KeyS" aria-label="Brake or reverse"><svg><use href="#brake"/></svg><small>Brake</small></button><button data-hold="KeyW" aria-label="Accelerate"><svg><use href="#gas"/></svg><small>Gas</small></button></div></div>
+<section id="favorites" class="glass" aria-label="Local favorites" hidden>
+<button id="prevFavorite" aria-label="Previous stop" title="Previous stop ([)"><svg><use href="#steer"/></svg></button>
+<div aria-live="polite"><span id="favoriteIndex"></span><span id="favoriteArea"></span><strong id="favoriteName"></strong></div>
+<button id="nextFavorite" aria-label="Next stop" title="Next stop (])"><svg><use href="#steer"/></svg></button>
+<a id="favoriteStreet" target="_blank" rel="noopener noreferrer">Street View ↗</a>
+<nav id="pubRooms" aria-label="Beacon Hill Pub views" hidden>
+<button data-room="street">Street</button>
+<button data-room="bar">Bar</button>
+<button data-room="mirror">Mirror</button>
+<button data-room="games">Games</button>
+</nav>
+<button id="enterPub" hidden><svg><use href="#pace"/></svg>Walk in</button>
+<nav id="pizzaAngles" aria-label="Pizzeria views" hidden>
+<button data-angle="0">Front</button><button data-angle="1">Corner</button><button data-angle="2">Side</button>
+</nav>
+<button id="driveHere">Drive here</button>
+</section>
+<section id="skyCamera" hidden aria-label="Aerial photo mode">
+<div id="skyRead" class="glass"><i></i><strong id="skyLocation">Free camera</strong><span id="skyHeight">38 ft</span><span id="skyLens">52°</span><span id="skyBearing">000°</span></div>
+<div id="skyControls" class="glass">
+ <button id="skyPrevious" aria-label="Previous skyline" title="Previous skyline ([)"><svg><use href="#steer"/></svg></button>
+ <button id="skyTour" title="Next skyline (])">Skyline tour</button>
+ <button id="skyNext" aria-label="Next skyline" title="Next skyline (])"><svg><use href="#steer"/></svg></button>
+ <button id="skySnap"><svg><use href="#camera"/></svg>Save photo <kbd>K</kbd></button>
+ <button id="skyReturn">Back to car <kbd>Q</kbd></button>
+</div>
+<div id="skyGuide">WASD move <i></i> Space rise <i></i> Shift lower <i></i> Drag to look <i></i> Scroll to zoom <i></i> H hide controls</div>
+</section>
+<div id="backing" hidden aria-label="Reverse camera"></div>
+<div id="notice" role="status"></div>
+<div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+</div>
+<section hidden id="slideHUD" aria-label="Boston Cop Slide">
+ <div id="rideBar">
+  <div class="identity"><div class="logo"><i></i>Cop<span>Slide</span></div><div>City Hall Plaza</div></div>
+  <div id="rideTools">
+   <button id="rideQuit" title="Quit slide" aria-label="Quit slide"><svg><use href="#exit"/></svg><span>Quit</span></button>
+   <button id="rideMenu" title="Challenges (B)" aria-label="Challenges"><svg><use href="#flag"/></svg></button>
+   <button id="rideView" title="Camera (C)" aria-label="Ride camera"><svg><use href="#camera"/></svg><span>Auto</span></button>
+   <button id="rideAudio" title="Sound (F)" aria-label="Sound"><svg><use href="#muted"/></svg></button>
+   <button id="ridePause" title="Pause (P)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+  </div>
+ </div>
+ <div id="rideControls">
+  <div id="rideBrief">
+   <strong>Land clean · Aim for 1,000</strong>
+   <span>Launch on green. Follow the lean cues through the bends, then brace on green to stick the landing.</span>
+  </div>
+  <div id="ridePrompt"><span id="rideTip"></span><span id="rideSpeed"><b>0</b> MPH</span></div>
+  <div id="rideLanes">
+   <div id="leanRow"><span>Balance</span><div id="leanMeter"><i></i><b></b></div></div>
+   <div id="timingRow"><span id="ridePhase">Launch</span><div id="rideMeter"><i></i><b></b></div></div>
+  </div>
+  <div id="rideKeys">
+   <button data-hold="KeyA" aria-label="Lean left" title="Lean left (A)"><svg><use href="#steer"/></svg><span>A</span></button>
+   <button id="rideGo"><span>Launch</span><kbd>Space</kbd></button>
+   <button data-hold="KeyD" aria-label="Lean right" title="Lean right (D)"><span>D</span><svg><use href="#steer"/></svg></button>
+  </div>
+ </div>
+ <div id="rideReport" hidden>
+  <div id="rideOutcome" aria-live="polite"></div>
+  <div id="rideStats"></div>
+  <div id="rideScore"></div><div id="rideWhy"></div>
+  <div><button id="rideAgain">Ride again</button><button id="rideReplay">Slow replay</button><button id="rideExit">Free drive</button></div>
+ </div>
+ <button id="rideSkip" hidden>Slow replay · Skip</button>
+</section></main>
+<dialog id="forecast" aria-labelledby="skyTitle">
+<button class="close" aria-label="Close weather"><svg><use href="#exit"/></svg></button>
+<div class="caption">BOSTON <em> / </em> LOCAL CONDITIONS</div>
+<h1 id="skyTitle">Time &amp; weather</h1>
+<div class="weatherRow"><output id="timeLabel" for="timeScrub"></output><label><input id="cycle" type="checkbox">Cycle time</label></div>
+<input type="range" id="timeScrub" min="0" max="1439" step="1" aria-label="Time of day">
+<div class="daylight"><span>Sunrise <b id="sunrise"></b></span><span>Sunset <b id="sunset"></b></span></div>
+<div id="period" class="strip"></div>
+<h2>Forecast</h2>
+<div id="conditions" class="strip"></div>
+<h2>Season</h2>
+<div id="seasons" class="strip"></div>
+<p id="forecastHint"></p>
+<label id="qualityBox"><input id="cinema" type="checkbox"> Enhanced lighting &amp; reflections</label>
+<div class="chooser"><button id="defaultWeather">Reset</button><button class="accent" id="driveWeather">Resume</button></div>
+</dialog>
+<dialog id="record" aria-labelledby="tripTitle">
+ <button class="close" aria-label="Close trip report"><svg><use href="#exit"/></svg></button>
+ <div class="series">Masshole Meter</div>
+ <h1 id="tripTitle">Trip report</h1>
+ <div class="gradeCard">
+  <div class="reportMark"><b id="grade"></b><span> / 100</span></div>
+  <div><strong id="titleGrade"></strong><div id="quips"></div></div>
+  <i class="band"><i id="fullBar"></i></i>
+ </div>
+ <section id="scoreSheet" aria-label="Driving statistics"></section>
+ <h2 id="logTitle">Recent calls</h2>
+ <ol id="tripLog"></ol>
+ <p>Horns, cutoffs and red lights get drivers yelling. Wait for green or drive steadily to cool down. Challenge scores stay separate.</p>
+ <label><input type="checkbox" id="displayMeter" checked>Show meter while driving <kbd>I</kbd></label>
+ <div class="chooser"><button id="clearRecord">New trip</button><button class="accent" id="returnDrive">Resume</button></div>
+</dialog>
+<dialog id="paused" aria-labelledby="pauseTitle">
+<div class="pauseBanner">
+<svg class="pausePrint" viewBox="0 0 580 125" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="restDusk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243454"/><stop offset=".39" stop-color="#945469"/><stop offset=".72" stop-color="#ff9b62"/><stop offset="1" stop-color="#e6bd8d"/></linearGradient>
+ <linearGradient id="restSun" x2="0" y2="1"><stop stop-color="#fff5bc"/><stop offset="1" stop-color="#ffb953"/></linearGradient>
+ <pattern id="litUnits" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#f99c62" opacity=".54"/></pattern>
+ <pattern id="westWings" width="42" height="29" patternUnits="userSpaceOnUse"><path d="M-1 29V0h44v29h-5C38 9 4 9 4 29z" fill="#132941"/></pattern>
+</defs>
+<path fill="url(#restDusk)" d="M0 0H580V125H0Z"/>
+<circle cx="274" cy="67" r="43" fill="url(#restSun)"/>
+<path fill="#ffe7b6" opacity=".46" d="m148 36 107-4-24 4 46 1-141 2zM291 53l89-6-7 3 80 1-41 3zM356 17l112-4-43 4 21 1-92 3z"/>
+<path fill="#794764" d="M0 90V66h121V47h21v15h15V41h17v8h14v22h12V55h23v13h15v8h18V59h24v14h23V44h13v16h29V36h24v29h17V53h16v7h27V32h26v13h33v21h44v-9h48v38z"/>
+<path fill="#374060" d="M123 90V31h27v49h33V56h24v14h16v-6h32v14h17V67h30v8h12V60h17V45h23v29h27V49h31v15h30V24l18 6v23h18V32h34v19h68v43z"/>
+<path fill="url(#litUnits)" d="M188 59h17v18H188zM331 46h23v31H331zM388 51h21v24H388zM482 34h24v40H482z"/>
+<path fill="#21334d" d="M112 94V34l15-8h9l16 8v46h58V24h7v-6h3v-6h5V3h1v9h7v6h4v6h6v54h40v-8h18v15h15v-9h35V26l14-12 19 6v61h30V67h24V47h17v34h9V57h26v-9h31v16h17v-9h34v39z"/>
+<path fill="url(#litUnits)" d="M213 27h26v52h-26zM355 31h24v44H355z"/>
+<path fill="#f9a158" d="M209 24h34v2h-34zM216 19h20v1h-20zM350 26l14-12 19 6-19-4zM239 27h2v50h-2z"/>
+<path stroke="#ffe5a0" stroke-width="1.4" d="M217 32v2m13 11v2m-10 14v2m12-6v3m122 1h6m2-18h3m4-15h3m0 27h4"/>
+<path fill="#212b45" d="M248 78h12V65h5V55l10-7 10 7v10h5v13h18v14h-60z"/>
+<path fill="#ffc365" d="M259 64q0-14 15-16v-5h2v5q15 2 15 16zM256 68h38l-19-5z"/>
+<path stroke="#f49851" stroke-width="2" d="M261 70v9m6-9v9m6-9v9m6-9v9m6-9v9m6-9v9"/>
+<path fill="#162e48" d="M408 89V62h15V49h3V31h2l4-9 4 9h2v18h3v13h13v27z"/>
+<circle cx="432" cy="38" r="3.7" fill="#ffcb76"/>
+<path fill="#152a40" d="M0 87h580v38H0z"/>
+<path fill="#925362" d="M0 93h580v15H0z"/>
+<path fill="#dc8065" d="M0 88h580v20H0z"/>
+<path fill="#ffd67d" d="M203 90h167l-32 4H250l52 3-49 2h-37l56 3h-33z"/>
+<path fill="url(#westWings)" d="M0 87h580v28H0z"/>
+<path stroke="#1b3048" stroke-width="5" d="M0 85h580"/>
+<g fill="#132439"><path d="M307 111V73h4l4-8 4 8h4v38zM393 111V73h4l4-8 4 8h4v38zM215 111V73h4l4-8 4 8h4v38z"/></g>
+<path fill="#ffb677" d="M221 76h4v6h-4zM313 76h4v6h-4zM399 76h4v6h-4z"/>
+<path fill="#24405a" d="M0 108h580v17H0z"/><path fill="#da826e" d="M141 110h175l-82 3h-59zm75 5h52l-21 3h-79zm53 5h70l-91 1zm97-9h86l-50 2z"/>
+<path fill="#ffd78c" d="M258 111h42l-42 2zm7 4h23l-35 1zm31 4h12l-34 1z"/>
+<path fill="#ffeed2" d="M327 112h19l-1-29zM347 88l1 24h13z"/><path fill="#14253a" d="M322 113h42l-4 5h-31z"/>
+<path fill="none" stroke="#162d40" stroke-width="1.5" d="M277 18q4-2 7 3 1-6 6-7m11 14q4-1 6 3 2-4 6-5"/>
+</svg>
+<div class="pauseIntro"><h1 id="pauseTitle">Paused</h1><div class="pauseWhere"><svg aria-hidden="true"><use href="#pin"/></svg><span id="pauseWhere"></span></div></div>
+<button class="close" id="resume" autofocus title="Resume (P or Esc)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1.5 16 9 3 16.5z" fill="currentColor" stroke="none"/></svg>Resume <kbd>Esc</kbd></button>
+</div>
+<div class="pauseTabs" role="tablist" aria-label="Pause menu">
+<button id="journeyTab" role="tab" aria-controls="journeyPanel" aria-selected="true" tabindex="0">Play</button>
+<button id="localsTab" role="tab" aria-controls="localsPanel" aria-selected="false" tabindex="-1">Local picks</button>
+<button id="tuningTab" role="tab" aria-controls="tuningPanel" aria-selected="false" tabindex="-1">Sound &amp; radio</button>
+<button id="tipsTab" role="tab" aria-controls="tipsPanel" aria-selected="false" tabindex="-1">Controls</button>
+<button id="infoTab" role="tab" aria-controls="infoPanel" aria-selected="false" tabindex="-1">Credits</button>
+</div>
+<div class="pauseBody">
+<section id="journeyPanel" role="tabpanel" aria-labelledby="journeyTab">
+<div id="activeTrip" hidden>
+ <div><div class="pauseTag" id="tripType"></div><strong id="activityTitle"></strong><span id="tripNote"></span></div>
+ <div class="tripButtons">
+  <button id="restartTrip"><svg aria-hidden="true"><use href="#reset"/></svg><span>Restart</span></button>
+  <button id="quitTrip"><svg aria-hidden="true"><use href="#exit"/></svg><span>Quit challenge</span></button>
+ </div>
+</div>
+<div class="pauseCards">
+<button id="openmap" title="City map (M)"><svg class="poster" aria-hidden="true" viewBox="0 0 200 78" preserveAspectRatio="xMidYMid slice"><path fill="#255066" d="M0 0h200v80H0z"/><path fill="#447062" d="M120 1l24 26-21 21-26-16zm-80 60 24-24 22 20-16 24zm-40-8L28 30 9 18H0z"/>
+<path d="m-6 24 57 54m-29-78 40 42m-66 0L24 8l16 15-29 32m55 1L108 7m7-6 50 54m25-32-42 44m-18-57 47 49m-11-68-25 27 61 63M154 4l50 12M141 80l60-69m-3 69-61-61" stroke="#68909c" fill="none" stroke-width="2"/>
+<path d="M-16 76 Q32 65 61 26T149-12" stroke="#162f50" stroke-width="21" fill="none"/><path d="M-16 76 Q32 65 61 26T149-12" stroke="#379acb" stroke-width="16" fill="none"/>
+<path d="M90 80 107 53 40-12M26 31L67 70l65-77M99 43l35 32 61-75" stroke="#95bec2" stroke-width="3" fill="none"/>
+<path d="M12 39L45 13l38 38h22l27-27 62 53" stroke="#ffcc4d" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<ellipse cx="104" cy="56" rx="12" ry="3.5" fill="#0c2234" opacity=".6"/>
+<path d="M104 57C98 49 84 37 84 26a20 20 0 0 1 40 0c0 11-14 23-20 31z" fill="#ffd055" stroke="#192e41" stroke-width="2.7"/><circle cx="104" cy="26" r="8" fill="#183147"/></svg><span>City map <kbd>M</kbd></span></button>
+<button id="findRooms" title="Places (L)"><svg class="poster" aria-hidden="true" viewBox="0 0 200 78" preserveAspectRatio="xMidYMid slice"><path fill="#935047" d="M0 0h200v80H0z"/><path fill="#6d3a37" d="M0 20h200v3H0zM24 0h10v72H24zm144 0h11v76h-11z"/>
+<g fill="#234054" stroke="#fcbe90" stroke-width="3"><path d="M1-10h19v26H1zm40 0h25v26H41zm48 0h24v26H89zm47 0h25v26h-25zm46 0h20v26h-20z"/></g>
+<path stroke="#e3a477" stroke-width="2" d="M8 0v17M53 0v17m48-17v17m47-17v17m46-17v17"/>
+<path fill="#18443f" d="M35 24h132v54H35z"/><path fill="#112c37" d="M40 25h122v51H40z"/><path fill="#ffd08f" d="M45 43h44v17H45zm68 0h44v17h-44zM95 42h12v24H95z"/>
+<path stroke="#8f594e" stroke-width="2" d="M76 40v24m-15 0V40m66 0v24m15 0V40"/>
+<path fill="#38293c" d="M45 57h5v-6h7v6h9v-3h4v3h5v-6h8v6h6v6H45zm70 0h11v-7h5v7h9v-4h14v10h-39z"/>
+<path fill="#297579" d="M34 21h134l6 16H28z"/><path fill="#f9de9b" d="M44 21h10l-4 17H39zm20 0h10l-2 17H61zm21 0h10l-1 17H83zm21 0h10l1 17h-11zm21 0h10l3 17h-11zm21 0h10l5 17h-11zM30 17h141v4H30z"/><path stroke="#184843" stroke-width="3" d="M27 38h148"/>
+<path fill="#272536" d="M3 31h17v44H3zm180-2h14v45h-14z"/><path stroke="#ffc875" stroke-width="2" d="M6 37h11m168-3h10M9 53h9m167-6h10"/>
+<circle cx="26" cy="25" r="5" fill="#ffdf7e"/><circle cx="176" cy="25" r="5" fill="#ffdf7e"/></svg><span>Places <kbd>L</kbd></span></button>
+<button id="visitRapid" hidden title="Ride the T (⇧ R)"><svg class="poster" aria-hidden="true" viewBox="0 0 200 78" preserveAspectRatio="xMidYMid slice"><path fill="#345878" d="M0 0h200v80H0z"/><path fill="#203c52" d="M0 14h16v14h13V3h18v10h15v12h13V11h36v7h26V6h27v13h26V2h10v74H0z"/>
+<path fill="#132f43" d="M0 37h200v44H0z"/>
+<path stroke="#7692a4" stroke-width="3" d="M37 73l81-33m-37 36 43-30m-113-2h34M10 53h34"/>
+<path fill="#c5cacc" d="M47 9L175 32v18L72 66H47z"/>
+<path d="M99 23l75 12v7H96z" fill="#1c3647"/><path d="M99 46l76-3v5l-76 8z" fill="#ef5349"/>
+<path stroke="#a7afb3" stroke-width="4" d="M122 25v21m14-17v17m11-15v13m9-12v13m8-13v12"/>
+<rect x="38" y="7" width="71" height="55" fill="#f4edda" rx="7"/><path fill="#b73537" d="M38 30h71v28H38z"/>
+<path fill="#132939" d="M43 19h21v22H43zm40 0h21v22H83zm-15-4h11v40H68zM46 59h56v6H46z"/>
+<path fill="#49738e" d="M44 20h13l-13 16zm40 0h12L84 35z"/>
+<circle cx="47" cy="50" r="4" fill="#ffdf88"/><circle cx="100" cy="50" r="4" fill="#ffdf88"/>
+<path stroke="#efb763" stroke-width="2" d="M49 13h12m25 0h11"/>
+<circle cx="150" cy="29" r="19" fill="#fffef1" stroke="#11273b" stroke-width="3"/><path d="M138 20h24v6h-9v15h-6V26h-9z" fill="#14212f"/></svg><span>Ride the T <kbd>⇧ R</kbd></span></button>
+<button id="pauseGames" title="Challenges (B)"><svg class="poster" aria-hidden="true" viewBox="0 0 200 78" preserveAspectRatio="xMidYMid slice"><path fill="#724256" d="M0 0h200v80H0z"/>
+<circle cx="118" cy="42" r="39" fill="#f98755"/><path fill="#ffd56b" d="M79 39a39 39 0 0 1 78 0z"/>
+<path d="M0 47 31 43V24h8v-7l2-8 2 8v7h7v21l16-1V23h7v21h36v-7h15v13h17V31h10v19h18V13h14v39h17v28H0z" fill="#332e47"/>
+<path fill="#e56949" d="M14 70l91-22h9L35 70zm132 0-41-22h13l55 22z"/>
+<g transform="translate(65 7) rotate(11)"><path fill="#162739" d="M-1 0h5v69h-5z"/><path d="M2 1q20-9 38-3t37-3v35q-19 10-37 4T2 36z" fill="#fff8db" stroke="#13253d" stroke-width="2"/>
+<path fill="#14273d" d="M3 1l12-4V9L3 13zm24-5 13 2v12L27 8zm25 4h12v12H52zM15 9l12-1v12l-12 1zm25 1 12 2v11l-12-2zm24 2 12-5v12l-12 4zM3 24l12-3v11L3 36zm24-4 13 2v11l-13-1zm25 3h12v11l-12 1z"/></g></svg><span>Challenges <kbd>B</kbd></span></button>
+</div>
+<div class="pauseLists">
+<section id="moveOptions">
+ <h2>Get around</h2>
+ <button id="standUp"><svg aria-hidden="true"><use href="#pace"/></svg><span>Get out of the Highlander</span><kbd>E</kbd></button>
+ <button id="leaveRoom" hidden><svg aria-hidden="true"><use href="#pace"/></svg><span>Exit to street</span></button>
+ <button id="parkedCar" hidden><svg aria-hidden="true"><use href="#garage"/></svg><span>Return to Highlander</span><kbd>R</kbd></button>
+ <button id="visitBike" hidden><svg aria-hidden="true"><use href="#bikeIcon"/></svg><span>Nearest Bluebikes dock</span><kbd>⇧ B</kbd></button>
+ <button id="visitBus" hidden><b class="busIcon">1</b><span>Bus to Harvard via MIT</span></button>
+ <button id="visitGames" hidden><svg aria-hidden="true"><use href="#flag"/></svg><span>City events</span><kbd>O</kbd></button>
+</section>
+<section id="driveOptions">
+ <h2>Options</h2>
+ <button id="pauseWeather"><svg aria-hidden="true"><use href="#sun"/></svg><span>Time &amp; weather</span><kbd>V</kbd></button>
+ <button id="openSky" hidden><svg aria-hidden="true"><use href="#camera"/></svg><span>Aerial photo mode</span><kbd>Q</kbd></button>
+ <button id="openRecord"><svg aria-hidden="true"><use href="#dialMark"/></svg><span>Masshole Meter</span><kbd>I</kbd></button>
+ <button id="pauseGarage"><svg aria-hidden="true"><use href="#garage"/></svg><span>3D garage</span><kbd>G</kbd></button>
+ <a id="compare" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#way"/></svg><span>Google Street View</span><kbd>↗</kbd></a>
+</section>
+</div>
+<div id="slideKeys" hidden><h2>Slide controls</h2><div class="controls" id="rideHelp"><span>Launch / brace</span><b>Space</b><span>Lean left / right</span><b>A / D or ← / →</b><span>Camera</span><b>C</b><span>Retry</span><b>R</b><span>Sound</span><b>F</b><span>Challenges</span><b>B</b></div></div>
+</section>
+<section id="localsPanel" role="tabpanel" aria-labelledby="localsTab" hidden>
+ <div class="rangeLine"><h2>Boston Common</h2><small>Explore on foot</small></div>
+ <div id="commonWalks"></div>
+ <div class="pauseLists">
+ <section><h2>Eat &amp; play</h2>
+ <button id="visitPub"><svg aria-hidden="true"><use href="#flag"/></svg><span>Beacon Hill Pub</span></button>
+ <button id="visitPizza"><svg aria-hidden="true"><use href="#pin"/></svg><span>Pizza tour</span></button>
+ <button id="visitPhotos"><svg aria-hidden="true"><use href="#camera"/></svg><span>Santarpio’s sports wall</span></button>
+ </section>
+ <section><h2>Explore</h2>
+ <button id="visit"><svg aria-hidden="true"><use href="#pin"/></svg><span>Tour local favorites</span></button>
+ <button id="visitMemorial"><svg aria-hidden="true"><use href="#pace"/></svg><span>Holocaust Memorial</span></button>
+ <a id="compareSpot" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#way"/></svg><span>Google Street View</span><kbd>↗</kbd></a>
+ </section>
+ </div>
+</section>
+<section id="tuningPanel" role="tabpanel" aria-labelledby="tuningTab" hidden>
+ <div class="settings">
+ <h2>Street sounds</h2>
+ <button id="soundCity"><svg aria-hidden="true"><use href="#volume"/></svg><span>City sound</span><kbd>F</kbd><b>Off</b></button>
+ <p>Hear the neighborhood as you walk, from passing cars to waves along the Charles.</p>
+ <label id="swears"><input id="talk" type="checkbox" checked>Driver swearing <span>Voice &amp; captions</span></label>
+<label id="portraits"><input id="reactions" type="checkbox" checked>Driver close-ups <span>With captions</span></label>
+</div>
+ <section id="radioPanel">
+<div><b>The Rotary</b> <span>Boston sports talk</span></div>
+<div class="chooser"><button id="radioToggle">Play The Rotary</button><button id="radioPats" title="Patriots preset (Shift+T)">Pats only</button><button id="radioNext" disabled>Next show</button></div>
+<small id="radioNotice" hidden>The radio plays when you return to the Highlander.</small>
+<label>Radio volume<input id="radioVolume" type="range" min="0" max="100" value="98"></label>
+</section>
+</section>
+<section id="tipsPanel" role="tabpanel" aria-labelledby="tipsTab" hidden>
+<div class="tips">
+<section class="how "><h2>On foot</h2><div class="controls"><span>Walk / run</span><b>WASD / Shift</b><span>Turn</span><b>← → or drag</b><span>Get in / interact</span><b>E</b><span>Back to car</span><b>R</b><span>Leave activity</span><b>Esc</b><span>Door or liftgate</span><b>X</b><span>Window</span><b>U</b></div></section>
+<section class="how "><h2>Driving</h2><div class="controls"><span>Drive &amp; steer</span><b>WASD or arrows</b><span>Brake, then reverse</span><b>Hold S or Brake</b><span>Get out</span><b>E</b><span>Handbrake</span><b>Space</b><span>Burnout</span><b>W + Space</b><span>Drift</span><b>Add A / D</b><span>Return to road / retry</span><b>R</b></div></section>
+<section class="how "><h2>Explore</h2><div class="controls"><span>City map</span><b>M</b><span>Places</span><b>L</b><span>Ride the T</span><b>Shift + R</b><span>Bluebikes</span><b>Shift + B</b><span>Challenges</span><b>B</b><span>City events</span><b>O</b><span>Garage</span><b>G</b></div></section>
+<section class="how "><h2>Camera &amp; sound</h2><div class="controls"><span>Look / change camera</span><b>Drag / C</b><span>Photo mode / save</span><b>Q / K</b><span>Weather / night</span><b>V / N</b><span>Sound / horn</span><b>F / H</b><span>Radio / next show</span><b>T / Y</b><span>Patriots calls</span><b>Shift + T</b><span>Pause / resume</span><b>P or Esc</b></div></section>
+<section class="how "><h2>In the Highlander</h2><div class="controls"><span>Turn signals</span><b>, or .</b><span>Hazards</span><b>/</b><span>Wipers</span><b>Semicolon</b><span>Front windows</span><b>[ or ]</b><span>Rear windows</span><b>Shift + [ or ]</b><span>Trip / reset</span><b>X / Shift + X</b><span>Masshole Meter</span><b>I</b></div></section>
+<section class="how seatKeys"><h2>Driver’s seat</h2><div class="controls"><span>Seat close-ups</span><b>Z</b><span>Driver’s hands</span><b>Shift + Z</b><span>Navigator mount</span><b>U</b><span>Clear view</span><b>Backslash</b></div></section>
+</div></section>
+<section id="infoPanel" role="tabpanel" aria-labelledby="infoTab" hidden>
+<div id="credits"><p>Drive through Boston, Cambridge and Somerville. Shop locations and signs, architecture, traffic and road elevations are modeled approximations. Routes marked “Free drive” can use one-way streets in reverse. Street View opens the nearest available panorama in Google Maps.</p>
+<p>People, dialogue and events are fictional. The game uses synthetic voices. Some characters swear. Turn off Driver swearing in the pause menu to mute those reactions and captions.</p>
+<p>Highlander adapted from <a href="https://sketchfab.com/3d-models/toyota-highlander-mk1xu20-2003-c4abf4e84ac34b29a482d0c64cd99f1c" target="_blank" rel="noopener">Nieve5677’s XU20</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Rebuilt cabin, paint, trim and wheels. The custom BCHERF plate has fictional registration details.</p>
+<p id="sources"><a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener">USGS 3DEP</a> · <a href="https://www.cambridgema.gov/gis/3d/3ddata" target="_blank" rel="noopener">Cambridge 3D / CyberCity 3D</a> · <a href="https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_porches" target="_blank" rel="noopener">Cambridge porches</a> · <a href="https://gis.boston.gov/arcgis/rest/services/Assessing/DOIT_buildings/MapServer/2" target="_blank" rel="noopener">Boston GIS</a> · <a href="https://gisportal.boston.gov/arcgis/rest/services/Infrastructure/OpenData/MapServer" target="_blank" rel="noopener">Boston streets</a> · <a href="https://www.mass.gov/info-details/massgis-data-massgis-roads" target="_blank" rel="noopener">MassGIS Roads</a> · <a href="https://gisstg.massdot.state.ma.us/arcgis/rest/services/Boundaries/Towns/FeatureServer/0" target="_blank" rel="noopener">MassDOT</a> · <a href="https://www.arcgis.com/home/item.html?id=fefd5fb156d9419e80a3944a62bd64ab" target="_blank" rel="noopener">Boston Planning Department</a> · <a href="https://www.cambridgema.gov/gis/gisdata" target="_blank" rel="noopener">Cambridge GIS</a> (<a href="https://opendatacommons.org/licenses/pddl/1-0/" target="_blank" rel="noopener">PDDL</a>) · <a href="https://data.boston.gov/dataset/e4c76e72-dcf1-40a0-b426-97c52214a9fe" target="_blank" rel="noopener">Boston public trees</a> · <a href="https://github.com/rahulbot/somerville-tree-scraper" target="_blank" rel="noopener">Somerville trees (2018)</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="city.json" download>Modified map data</a>, <a href="eastBoston.json" download>East Boston streets</a>, <a href="harbor.json" download>harbor and Logan</a>, <a href="metro.bin" download>3D streets</a>, <a href="bus.json" download>bus routes</a>, <a href="corners.bin" download>street signs</a>, <a href="curbs.bin" download>curbs and crosswalks</a>, <a href="fittings.bin" download>street furniture</a>, <a href="lighting.bin" download>street lighting</a>, <a href="forest.bin" download>city trees</a>, <a href="houses.bin" download>entrances</a>, <a href="roofs.bin" download>roof equipment</a> and <a href="storefronts.json" download>storefronts</a> under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></p>
+<p>Building surveys from <a href="https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download" target="_blank" rel="noopener">Boston Planning 3D</a>,  <a href="https://www.cambridgema.gov/gis/3d/3ddata" target="_blank" rel="noopener">Cambridge GIS and CyberCity 3D</a> and <a href="https://gis.boston.gov/arcgis/rest/services/Assessing/DOIT_buildings/MapServer/2" target="_blank" rel="noopener">City of Boston</a>.</p>
+<p><a href="three-license.txt" target="_blank">Three.js</a> · <a href="meshoptimizer-license.txt" target="_blank">meshoptimizer</a> · <a href="barlow-license.txt" target="_blank">Barlow</a></p></div>
+</section>
+</div>
+<div class="pauseStrip">
+<button id="soundSetup" aria-pressed="false" title="Toggle city sound (F)"><svg aria-hidden="true"><use href="#muted"/></svg><span>Sound off</span></button>
+<a id="watchTrailer" href="trailer/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.9v12.2L14 8z"/></svg>Watch trailer</a>
+<button id="sharelink"><svg aria-hidden="true"><use href="#share"/></svg><span>Share this starting spot</span></button>
+<input id="link" readonly hidden aria-label="Link to current spot">
+</div>
+</dialog>
+<dialog id="venues" aria-labelledby="placesTitle">
+<button class="close" aria-label="Close places"><svg><use href="#exit"/></svg></button>
+<div class="series">Boston Drive</div>
+<h1 id="placesTitle">Step inside</h1>
+<div class="visitorPass"><strong id="roomCount"></strong><span><i id="visitsBar"></i></span></div>
+<div class="chooserTip"><span id="roomTravelTip">Pick a place to go inside, or choose <b>Drive</b> for directions.</span><span class="firstMatch">First result &nbsp; <kbd>Enter</kbd> Go inside &nbsp; <kbd>Shift</kbd> + <kbd>Enter</kbd> Drive</span></div>
+<div class="roomTools">
+ <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" id="roomSearch" aria-label="Find a place, activity or street" placeholder="Search places, activities, streets"><kbd>/</kbd></label>
+ <div id="roomCities" role="group" aria-label="City"><button>All</button><button>Boston</button><button>Cambridge</button><button>Somerville</button></div>
+ <button id="roomNearest" title="Sort by straight-line distance"><svg><use href="#way"/></svg>Nearest</button>
+ <button id="roomFresh">Unvisited</button>
+</div>
+<div id="roomFound" role="status"></div>
+<div id="roomList"></div>
+<div id="roomNone" hidden><b>No matches here</b><button id="roomReset">Show all places</button></div>
+</dialog>
+<dialog id="arcade" aria-labelledby="gameTitle">
+<button class="close" aria-label="Close challenges"><svg><use href="#exit"/></svg></button>
+<div class="series">Boston Drive</div>
+<div class="gameHead"><h1 id="gameTitle">City challenges</h1>
+</div>
+<nav id="eventTabs" aria-label="Challenge categories"></nav>
+<div id="events"></div>
+<div id="gameFooter"><button id="freeDrive">Free drive</button><span id="gameTip">← → Change set   ·   1–4 Start a challenge</span><button id="menuAudio"><svg><use href="#muted"/></svg><span>Sound off</span></button></div>
+</dialog>
+<dialog id="rapidMap" aria-labelledby="rMain">
+<button class="close" aria-label="Close stations"><svg><use href="#exit"/></svg></button>
+<div class="rHead">
+<h1 id="rMain">Ride the T</h1>
+<div id="rLines" role="group" aria-label="Choose a line or plan a trip">
+<button aria-pressed="true" id="rRed" data-route="red">Red Line</button>
+<button id="rOrange" hidden data-route="orange">Orange Line</button>
+<button id="rBlue" hidden data-route="blue">Blue Line</button>
+<button id="rGreen" data-route="green">Green Line</button>
+</div>
+</div>
+<div class="rBody">
+<div id="rMap" role="group" aria-label="Choose a station"></div>
+<div class="rPage">
+<div id="rArt" aria-hidden="true"></div>
+<div class="rDetail">
+<div id="rTag"></div>
+<h2 id="rName"></h2>
+<div id="rDesc"></div>
+<div id="rDirections"><button id="rPlus"></button><button id="rMinus"></button></div>
+<div id="rPicks">
+<button id="rRide">Ride train <span>→</span></button><button id="rPlatform">Platform</button><button id="rWalk">Walk outside</button>
+</div>
+<button id="rGame">
+<svg viewBox="0 0 28 28"><rect x="5" y="2" width="18" height="20" rx="4"/><rect x="8" y="6" width="12" height="7" rx="1"/><path d="m5 26 4-4m14 4-4-4M9 17h1m8 0h1"/></svg>
+<span><strong>Take the controls</strong><small id="rChallenge"></small></span>
+<b>Play</b></button>
+</div></div>
+</div>
+</dialog>
+<dialog id="shiftResult" aria-labelledby="sResultTitle">
+<button class="close" aria-label="Close results"><svg><use href="#exit"/></svg></button>
+<div id="sLineName" class="series">Red Line operator</div>
+<h1 id="sResultTitle">End of shift</h1>
+<div id="sTotal"></div><div id="sBreakdown"></div><div id="sRecord"></div>
+<div class="rActions"><button data-rail="retry">Try again</button><button data-rail="Enter">Explore station</button><button data-rail="KeyR">Drive nearby</button></div>
+</dialog>
+<dialog id="stations" aria-labelledby="stationHeading">
+<button class="close" aria-label="Close stations"><svg><use href="#exit"/></svg></button>
+<div class="series">Boston Drive &nbsp; / &nbsp; Transit</div>
+<h1 id="stationHeading">Green Line <button id="toRapid" hidden>All lines →</button></h1>
+<div id="railTabs" role="group" aria-label="Explore the Green Line">
+<button aria-pressed="true" aria-controls="stationGrid">Above ground</button>
+<button aria-pressed="false" aria-controls="subwayGrid">Subway</button>
+<button aria-pressed="false" aria-controls="railStreets">Along the line</button>
+</div>
+<p id="railHint">Pick a platform and choose <b>Drive train</b> to operate a trolley. Press <kbd>Enter</kbd> to ride or <kbd>C</kbd> to switch sides.</p>
+<div id="stationGrid"></div>
+<div id="subwayGrid" hidden></div>
+<div id="railStreets" hidden></div>
+</dialog>
+<dialog id="localEvents" aria-labelledby="localTitle">
+ <button class="close" aria-label="Close city events"><svg><use href="#exit"/></svg></button>
+ <div class="series">Boston Drive</div>
+ <h1 id="localTitle">City events</h1>
+ <div id="eventSets" role="group" aria-label="Event collection"><button id="driveEvents" aria-pressed="true">On the road</button><button id="walkEvents" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M3 7l18 10M3 17 21 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4.5-.5L6 5M18 19l-1.5-4.5 4.5-.5M3 14l4.5.5L6 19M18 5l-1.5 4.5 4.5.5"/></svg>Winter lights</button></div>
+ <p id="eventIntro">Jump into a scene and keep exploring in free drive.</p>
+ <div id="lineup"></div>
+ <div class="eventInfo"><button id="eventCancel">Resume</button><span id="eventKeys">1–9 Start an event &nbsp; · &nbsp; F City sound &nbsp; · &nbsp; E Get out</span></div>
+</dialog>
+<dialog id="result" aria-labelledby="verdict">
+<button class="close" aria-label="Return to free drive"><svg><use href="#exit"/></svg></button>
+<div id="eventName" class="series"></div>
+<h1 id="verdict"></h1>
+<div id="points"></div>
+<p id="recap"></p>
+<div class="chooser"><button id="again" class="accent">Try again</button><button id="moreGames">Challenges</button></div>
+<button id="finishDrive">Free drive</button>
+</dialog>
+<dialog id="city">
+<button class="close" aria-label="Close"><svg><use href="#exit"/></svg></button>
+<h1>City map</h1><div id="searchBox"><input id="streetSearch" type="search" autocomplete="off" placeholder="Shop, street, address or landmark" aria-label="Find a shop, street, address or landmark"><div id="matches" hidden></div></div>
+<div id="mapPanel">
+<canvas width="1650" height="1125" id="atlas" aria-label="Map of Boston, Cambridge and Somerville"></canvas>
+<button id="mapTrains" aria-pressed="false" hidden><b class="tRoundel">T</b><span id="mapMode">The T</span></button>
+<span id="mapKey" hidden><b></b>Surface <b></b>Subway</span>
+<span id="mapScale" aria-hidden="true"></span>
+<div id="mapZoom"><button id="fitMap" aria-label="Show full map" title="Show full map"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="more" aria-label="Zoom in">+</button><button id="less" aria-label="Zoom out">−</button></div></div>
+<div id="destinations"><div id="cities" role="group" aria-label="Area"><button id="camPlaces" data-area="Cambridge">Cambridge</button><button id="somPlaces" data-area="Somerville">Somerville</button><button id="bPlaces" data-area="Boston">Boston</button><button id="southPlaces" data-area="South Boston">Southie</button></div>
+<div id="places"></div>
+<div id="mapBranches" role="group" aria-label="Transit lines and branches"></div>
+<div id="railStops" aria-label="Stations"></div>
+<div id="destination"><div aria-live="polite"><div id="selected"></div><div id="routeInfo"></div></div><button id="clear">Clear route</button></div>
+<div class="chooser"><button class="accent" id="walkRoute" hidden>Walk there</button><button class="accent" id="setnav">Set route</button><button id="jump">Start here</button></div>
+<button id="mapPlatform" hidden>Visit platform</button>
+<a id="streetView" target="_blank" rel="noopener noreferrer">Open in Google Street View</a></div><div id="mapcredits"><span>Street numbers select approximate blocks where available.</span></div>
+</dialog>
+<noscript>Enable JavaScript to drive.</noscript>
+</body></html>

@@ -1,0 +1,18 @@
+# Inside the old Beacon Hill Pub
+
+The interior in [pubInside.js](../../pubInside.js) represents the dive bar on Charles Street in the 2010s. The sources span several visits, so the fixtures combine details that did not necessarily appear together on one night.
+
+- The [2020 Beacon Hill Civic Association packet, page 13](https://www.bhcivic.org/uploads/5/4/1/9/54197411/147-149_charles_street_-_updated_powerpoint_11.2.20.pdf#page=13) supplies the widths, central division, rounded service counter, vestibule and two parallel rooms. Read the existing plan from the central Charles Street entrance at the bottom. The rounded bar follows the right wall of the front-left room. A second counter is in the rear-right room, beyond the roughly 12 metres of interior modeled here. The cross-passage suggests those larger spaces.
+- [Boston BarHopper’s 2012 visit](https://www.boston-barhopper.com/boston-barhopper/2012/11/11/beacon-hill-pub) describes both bars, the rust-colored floor, chandeliers, tap selection, a dozen brown swivel seats and five wall tables. The account places golf and foosball near the entrance, darts by the main bar, and basketball and boxing in a games room. Boston Drive groups the games together for access. The inventory may have changed by the karaoke years. Its [photograph of the mirrored name board](https://images.squarespace-cdn.com/content/v1/56de2a712fe1318cf0ab250c/1465148512770-1MLVPA75FQEG2U2OD3BJ/DSC_0288.jpg) informed the serif lettering, dark paneling, wall-length ledge, black cushions and bright blue and orange beer signs.
+- [Eater Boston’s 2019 photo](https://boston.eater.com/2019/9/30/20891065/beacon-hill-pub-redevelopment-upscale-restaurant) shows the counter’s rounded overhead valance, ceiling pipe, register, glassware and staggered arcade lighting. [Time Out Boston](https://www.timeout.com/boston/bars/beacon-hill-pub) shows the backlit bottles and under-counter coolers.
+- [CBS Boston’s roundup of bar games](https://www.cbsnews.com/boston/news/bostons-best-bars-with-arcade-games/) and [The Beantown Rambler’s 2013 visit](https://beantownrambler.wordpress.com/2013/03/19/beacon-hill-pub/) informed the games room. Equipment placement, sports scores, posters, colors and small hardware are interpretations. The five [playable games](../../pubGames.js) use original rules, artwork and sound effects designed for Boston Drive.
+
+## Karaoke stage
+
+The [Beacon Hill Times report on the 2019 reopening](https://beaconhilltimes.com/2019/01/31/beacon-hill-pub-reopens/) describes a performance stage for bands or DJs. The [Boston Preservation Alliance’s profile](https://www.bostonpreservation.org/standard-page/bostons-legacy-businesses-pubs) lists karaoke nights and arcade games. Neither source establishes the stage’s position. Its placement at the back of the right-hand games room follows a recollection of karaoke there.
+
+The [stage model](../../pubStage.js) uses a wooden platform, burgundy curtain, speakers, footlights and a lit karaoke sign. These details and dimensions are artistic interpretations. The [songbook](../../pubSing.js) contains original music and lyrics about local life. The numerical pitch and rhythm scores are game mechanics.
+
+## Rendering
+
+One mesh holds the interior, with light pools and reflections computed on its surfaces. Entering the bar or mirror view captures the room once from a reflected eye position. The name board reuses that reflection as you pan. On foot, moving the camera refreshes the reflection at most ten times per second. Other views use the dark backing and lettering. The signs, menus and game screens are drawn locally. No photographs, video, live broadcasts or original arcade software are included.

@@ -1,0 +1,23 @@
+name: Improve a street, venue, or challenge
+description: Point out something that could make Boston Drive feel more like the real city.
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where in the game?
+      description: Use a public landmark, intersection, or challenge name. Please leave out private addresses.
+      placeholder: Central Square, facing the inbound Red Line entrance
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+      description: What happens there now, and what should a player see or do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference or reproduction steps
+      description: A public link, time of day, or a route is helpful. Only attach images you can share. Remove personal information, faces, and plates.

@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+dist/version.txt
+/dist/packs/
+/offline/
+__pycache__/
+/hosting/
+/.openai/
+/Private reports/
+/pictures/
+/scans/
+/Tasty_Burger/
+*.pem
+*.key
+*.heic
+*.HEIC

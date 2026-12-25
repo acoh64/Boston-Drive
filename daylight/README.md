@@ -1,0 +1,21 @@
+# Long views, shadows and glazing
+
+Start on desktop with [Copley Square](https://acoh64.github.io/Boston-Drive/?season=summer#-239,545,-1.2,-1.46,.155,46,34), [the Pru](https://acoh64.github.io/Boston-Drive/?season=summer#-768,522,-1.2,-2.558,.036,38,116) or [the Charles](https://acoh64.github.io/Boston-Drive/?season=summer#sky=4). Use H to hide the viewfinder, Q to return to the car or V to change lighting.
+
+## Sun and ambient light
+
+The desktop path needs at least a 3072 px hardware texture. Smaller targets and touch devices keep Three's native sun shadow. The larger path replaces the old 3072 px color plus depth target with one atlas, normally a 4096 square hardware-comparison depth texture plus a separate R8 color channel. The allocation is about 80 MiB. The game does not keep both shadow systems active together.
+
+Three snapped orthographic images cover street detail, the surrounding blocks, and the district. Their texels span 4.1, 22.9 and 142.1 cm respectively at full resolution. The cache follows the eye at street level, then follows what the aerial camera looks at. Changes to the sun direction, season and view invalidate the relevant layers. An independent 4.4 cm tile is cleared and filled every frame with trains, traffic, passengers, movable props, the player's actual articulated vehicle and other moving objects. Reuse a caster by assigning `userData.sunCaster` to 1, 2 or 3 for increasing static reach, or 4 for moving geometry. Set 0 to omit it. The optional `sunGeometry` property provides a lighter depth mesh. Transforms, children, LOD choices and materials belong to the main scene.
+
+A fifth, vertical rectangle stores the roof heights of an 864 by 576 m neighborhood in the color attachment. The Lambert, Phong and standard shaders estimate how much of the sky a surface can see by sampling the field in seven directions. A wall samples mainly its outward hemisphere. A neighboring building can now darken the shade over a sidewalk even if the sun is on the opposite side of the street.
+
+## City reflections
+
+The same vertical field provides short reflected rays to upper windows. A height field cannot see through an overhang or model everything on a street. The two most visible panes or walls can use real cropped views, shared with shop and house glass. The municipal mesh supplies 1,693 broad candidates after excluding slivers. At most one additional render is allowed in a frame. The reflection camera clips against the actual wall plane. Occluded, distant or small surfaces fall back to the local roof field, a simplified block silhouette, and a cloud deck moving in sync with the sky. Glazing color, interior shades, metal, floor bands and night occupancy vary by building and suite. Mullion area is preserved when the camera zooms out.
+
+Tower treatments use [200 Clarendon](https://www.docomomo-us.org/register/john-hancock-tower), [One Dalton](https://www.cambridgeseven.com/about/news/four-seasons-complex-designed-to-respect-historic-neighbors-while-towering-above-them/), [the Prudential Center](https://www.prudentialcenter.com/about/), [the original tower dimensions](https://www.southlandholdings.com/featured-projects/prudential-tower/) and [the river view from Harvard Bridge](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=42.3535437%2C-71.0898218&heading=136&pitch=8&fov=79). Glazing is drawn in the shader. The reference images are not embedded. The actual placements and envelopes come from the existing [city survey](../tools/metro/README.md). The grid, mechanical bands, coatings, antennae and room lighting are approximations.
+
+The view continues past the normal stream radius with 2,741 taller structures grouped into coarse sectors. The camera and water reflections can see out to 6.2 km in clear weather. Hill elevations come from the driving surface. Haze varies with height, visibility and angle to the sun. Nearby buildings retain the original stream distances and shop cuts.
+
+Run `node tools/daylight/light.test.js` and `node tools/glazing/views.test.js` to exercise the atlas bounds, light-space stability, caster isolation, vehicle envelopes, error recovery and mirror projection. Use `?stats=1` for live GPU and frame counters.
