@@ -201,6 +201,7 @@ export function furniture(scene,g,data,model,staticPool,mat,leafMat){
    for(let j=0;j<count;j++){
     const X=x+dx*(j+.5)/count,Z=z+dz*(j+.5)/count
     if(g.removeArrowHedge?.(X,Z)||g.tennisFence?.(X,Z)||g.onRoad(X,Z,-.08)||g.north?.clip(X,Z)||g.skipPierFence?.(X,Z)||g.bridges?.some(b=>b.contains(X,Z,7)))continue
+    if(g.brothers?.apron(X,Z))continue
     const width=L/count,axis=atan2(-dz,dx)
     if(g.houses){
      // A survey line may continue across a porch or a new stair flight.

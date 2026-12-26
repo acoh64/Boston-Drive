@@ -24,7 +24,7 @@ Drive a 2004 Toyota Highlander through Boston, Cambridge, and Somerville. Park i
 
 ## Play on desktop
 
-Boston Drive is a single-player 3D game with 20 challenges, 28 Places, and 64 T stations in build 15.068. The [original game link](https://boston-drive.aecohen.chatgpt.site/) serves the same release as GitHub Pages. You can also [run it locally](#run-locally) or [make an offline copy](#make-an-offline-copy). The game, garage and trailer player use [Boston Drive Pennant](tools/lettering/README.md) for headlines and scoreboard numbers. Short directions and longer instructions use Barlow.
+Boston Drive is a single-player 3D game with 20 challenges, 29 Places, and 64 T stations. You can use the [original game link](https://boston-drive.aecohen.chatgpt.site/), [run it locally](#run-locally) or [make an offline copy](#make-an-offline-copy). The game, garage and trailer player use [Boston Drive Pennant](tools/lettering/README.md) for headlines and scoreboard numbers. Short directions and longer instructions use Barlow.
 
 ### Boston Common and controls
 
@@ -37,6 +37,7 @@ Boston Drive is a single-player 3D game with 20 challenges, 28 Places, and 64 T 
 
 ### Desktop shortcuts
 
+- **[Brothers Marketplace](https://acoh64.github.io/Boston-Drive/#enter=brothers/street)** · Explore the [Kendall Square market](places/brothers/README.md), scan your groceries at register 5, and watch Main Street from a café seat.
 - **[Brattle Book Shop](https://acoh64.github.io/Boston-Drive/?season=fall&time=15.4#enter=brattle/yard)** · Start at the sale carts or [ride the T from Harvard](https://acoh64.github.io/Boston-Drive/#transit=brattle/harsq). Press **E** to browse, **Space** to open a book and **T** for a clue. [Find six hidden tickets](places/README.md#brattle-book-shop) for a West Street postcard.
 - **[ManRay long set](https://acoh64.github.io/Boston-Drive/?mirror=long#enter=manray/dance)** · Match 10 to 19 moves and play encores up to 32. Switch sets with **H** between rounds.
 - **[Phoenix Landing](https://acoh64.github.io/Boston-Drive/#enter=phoenix/penalties)** · Defend eight zones. Select **3** to practice, **1** to play or **2** for the fast game.

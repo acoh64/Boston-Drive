@@ -5,6 +5,7 @@ import {sojubaPrint} from './sojuba/print.js'
 import {phoenixPrint} from './phoenix/print.js'
 import {libraryPrint} from './library/print.js'
 import {brattlePrint} from './brattle/print.js'
+import {brothersPrint} from './brothers/lettering.js'
 import {aquariumPrint} from './aquarium/print.js'
 const ink='#10192a',wine='#702e3c',sky='#5778ad',snow='#fff0c5',gold='#ffb63f',steel='#3a5169',mint='#71cbaf'
 const {sin,cos,PI}=Math
@@ -99,6 +100,7 @@ export function elevation(id){
  else if(id==='phoenix')phoenixPrint({c,box,poly,ring,glass,words,beam,haze})
  else if(id==='library')libraryPrint({c,box,poly,ring,glass,words,beam,haze})
  else if(id==='brattle')brattlePrint({c,box,poly,ring,glass,words,beam,haze})
+ else if(id==='brothers')brothersPrint({box,poly,ring,glass,words,beam})
  else if(id==='aquarium')aquariumPrint({c,box,poly,ring,glass,words,beam,haze})
  else if(id==='spice'){
   box(16,9,132,91,'#884439')

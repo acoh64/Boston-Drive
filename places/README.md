@@ -2,7 +2,11 @@
 
 Press **L** in free drive to choose a destination. Pick the main card to go inside, or Drive to set a route. Park and press **E**, walk to the door and press **E** again. WASD walks. Drag to look. **C** changes the walking camera. The numbered activities walk you to their real positions. **Esc** leaves an activity, the named street button walks out the door and **R** returns to the Highlander. **F** controls game audio. Visit and completion stamps stay in this browser.
 
-[Browse all 28 places](../dist/index.html#places) by area, straight-line distance or what you have left to explore. Press **/** for search. Try an address, activity, or neighborhood. **Enter** goes inside the first match, **Shift+Enter** sets driving directions. At [Beacon Hill Pub](../dist/index.html#pub=walk) a round of darts, an arcade game or a song will stamp your visit.
+[Browse all 29 places](../dist/index.html#places) by area, straight-line distance or what you have left to explore. Press **/** for search. Try an address, activity, or neighborhood. **Enter** goes inside the first match, **Shift+Enter** sets driving directions. At [Beacon Hill Pub](../dist/index.html#pub=walk) a round of darts, an arcade game or a song will stamp your visit.
+
+## Brothers Marketplace
+
+[Start at 1 Broadway](../dist/index.html#enter=brothers/street) in Kendall Square. Enter with **E**. Browse the produce tables, pick up coffee, follow the Cambridge mural to the self-checkouts and scan your basket at register 5. Take a seat by the windows, or head back outside. See the [market guide and references](brothers/README.md) for all eight stops.
 
 ## Brattle Book Shop
 

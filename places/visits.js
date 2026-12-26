@@ -101,6 +101,10 @@ export function directory(list,show,at){
     s.className='been'
     s.textContent='Meal paid'
     s.title='You paid for a dry pot. Visit again to order another.'
+   }else if(full&&q.id==='brothers'){
+    s.className='been'
+    s.textContent='Checked out'
+    s.title='You bagged your groceries. Visit again with a fresh basket.'
    }else{
     s.className=full?'finished':'been'
     s.textContent=full?'✓ Complete':'Visited'

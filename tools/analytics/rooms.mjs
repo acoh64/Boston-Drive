@@ -75,6 +75,10 @@ const stations = {
   manray:['ManRay', {decks:'DJ booth', dance:'Mirror memory game', lounge:'Dominion Lounge'}],
   sojuba:['SOJUba', {pour:'Tower pour', wings:'Window seats', neon:'Neon booth'}],
   phoenix:['The Phoenix Landing', {penalties:'Save penalties', wall:'Reds wall', kitchen:'Pub kitchen', late:'Club night'}],
+  brothers:['Brothers Marketplace', {
+    flowers:'Flower stand', produce:'Fresh produce', bakery:'Bakery & coffee', pantry:'Grocery aisle',
+    kitchen:'Prepared foods', mural:'Cambridge mural', checkout:'Self-checkout', cafe:'Window seat'
+  }],
   brattle:['Brattle Book Shop', {
     browse:'Browse books', maps:'Maps and prints', rare:'Rare books', lot:'Outdoor carts', three:'$3 cart', one:'$1 cart'
   }]

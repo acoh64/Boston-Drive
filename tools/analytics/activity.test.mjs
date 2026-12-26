@@ -9,9 +9,10 @@ function make(){
   const s=activity({levels,places,rooms,send:code=>log.push(code)})
   return {s,log}
 }
-test('20 challenges, 28 venues, 10 Common stops and indoor activities including underplayed ones',()=>{
+test('20 challenges, 29 venues, 10 Common stops and indoor activities including underplayed ones',()=>{
   assert.equal(Object.keys(levels).length,20)
-  assert.equal(new Set(Object.values(places)).size,38)
+  assert.equal(new Set(Object.values(places)).size,39)
+  assert.equal(places.brothers,'Brothers Marketplace')
   assert.equal(places.spice,'5 Spices House')
   assert.equal(places.tasty,'Tasty Burger · Central Square')
   assert.equal(places['common-carousel'],'Boston Common · Carousel')
