@@ -49,6 +49,7 @@ export const plan=floorPlan({
  tag:'Shop for groceries, self-checkout & café',color:'#d6e781',
  x:-686.1,z:-927.2,y:2.837,yaw,range:49,radius:3.15,
  outside:[door,-1.66],start:[door,1.94,-.57,11.84],exit:[door,1.05],
+ streetViews:[[2.29,-4.01,.98,.14,.182],[3.36,-3.56,1.49,.21,.176],[door,-2.06,door,.8,.13]],
  limits:[-24.71,21.57,.62,32.17],fixtures,
  streetLens:[[-.2,19.95,-.25,.29,-.2,4.8],...porch.map(box=>[...box,0,2.83])],
  stations:[
@@ -90,7 +91,7 @@ export function brothersLot(data,stores,blocks,g){
  function apron(x,z){
   if(!near(x,z))return false
   const {a,d}=plan.local(x,z)
-  return a> -10.32&&a<19.92&&d>=-5.42&&d<frontage(a)+.63
+  return a> -13.26&&a<19.92&&d>=-5.42&&d<frontage(a)+.63
  }
  const clear=g.clearFixture,wall=g.portalWall
  g.clearFixture=(x,z)=>apron(x,z)||clear?.(x,z)

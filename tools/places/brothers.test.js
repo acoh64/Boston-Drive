@@ -9,6 +9,7 @@ import {brothersFront} from '../../places/brothers/front.js'
 import {host} from '../../places/entry.js'
 import {cutShops} from '../../shops/recess.js'
 import {pavement} from '../../walkSpace.js'
+import {doorstep} from '../../places/kerb.js'
 
 const {g,stores,blocks,data,scene,mat}=await world({rail:true,bands:true})
 const row=stores.rows.find(s=>s[0]===plan.name)
@@ -35,6 +36,8 @@ assert.equal(g.brothers.cuts.length,2)
 assert(g.brothers.cuts.every(item=>item.pierced>0))
 assert(site.cutGeo.verts.every(Number.isFinite))
 const car={x:0,z:0}
+const at=doorstep(g,car,plan)
+assert(at&&Math.hypot(at.x-plan.entrance.x,at.z-plan.entrance.z)<plan.radius,'E must work from the street link')
 for(let d=-5;d<-.5;d+=.09){
  const {x,z}=plan.world(door,d)
  assert(pavement(g,car,x,z),'Entrance blocked at '+d)
