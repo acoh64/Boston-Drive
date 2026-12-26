@@ -30,15 +30,15 @@ function reserve(a,d,w,l,low=false){
 }
 // Stair-step only the unwalkable margins of the oblique walls. Using
 // the existing router keeps manual walking and number-key walks in sync.
-for(let i=0;i<26;i++)fixtures.push([-i-1,-i,-1,frontage(-i-1)+.52])
-for(let d=10;d<33;d+=2)fixtures.push([-26,-23.45+(d-8)*.221,d,d+2])
-for(let a=-22;a< -2;a+=2)fixtures.push([a,a+2,27.42-(a+4)*.199,34])
+for(let i=0;i<26;i++)fixtures.push([-i-1.01,-i+.01,-1,frontage(-i-1)+.52])
+for(let d=10;d<33;d+=2)fixtures.push([-26,-23.45+(d-8)*.221,d-.01,d+2.01])
+for(let a=-22;a< -2;a+=2)fixtures.push([a-.01,a+2.01,27.42-(a+4)*.199,34])
 fixtures.push([18.95,24,0,4.45],[21.52,24,4,30],[-2,24,28.25,34],
- [-10.74,-4.61,26.85,32],[-21.7,-15.97,20.23,27.65], // perimeter cases
+ [-10.74,-4.61,26.67,32],[-24,-18.244,20.06,27.824], // perimeter cases
  [5.94,18.34,.2,3.33,true],[18.23,22.62,4.43,7.57],
  [-21.96,-15.55,9.57,11.64,true])
 for(const [x,d,w] of tilts)reserve(x,d,w,1.98,true)
-for(const x of stacks)reserve(x,20.31,1.26,8.72)
+for(const x of stacks)reserve(x,19.03,1.26,6.16)
 for(const [x,d] of columns)reserve(x,d,.79,.79)
 for(const rect of counters)reserve(...rect)
 const porch=patio.map(a=>[a-1.59,a+1.59,.54,3.28])

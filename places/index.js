@@ -62,6 +62,7 @@ import {aquarium,aquariumLot,centralWharf} from './aquarium/index.js'
 import {manray,manrayLot,buildManray} from './manray/index.js'
 import {sojuba,sojubaLot,buildSojuba} from './sojuba/index.js'
 import {phoenix,phoenixLot,buildPhoenix} from './phoenix/index.js'
+import {brothers} from './brothers/index.js'
 import {brothersLot} from './brothers/plan.js'
 import {brothersFront} from './brothers/front.js'
 import {houseAudio} from './sounds.js'
@@ -117,7 +118,7 @@ export const venues=[{...central,model:tastyInside,tag:'Burgers, shakes & pool'}
  {...sinclair,model:sinclairRoom,tag:'Concert, live sound & roof deck'},
  {...spice,model:spiceRoom,tag:'Build a dry pot at the counter'},
  {...berry,model:berryRoom,tag:'Sundaes & a counter shift'},
- library,aquarium,manray,sojuba,phoenix,brattle]
+ library,aquarium,manray,sojuba,phoenix,brattle,brothers]
 export function places(...args){return buildNow(venueSteps(...args))}
 export function* venueSteps(scene,g,mat,audio,show,toast,clear,listen){
  const live=new Map()

@@ -9,6 +9,7 @@ const areas=[
  ['Cambridge','Central Square','tasty central spice manray phoenix'],
  ['Cambridge','Harvard Square','berry jfk kong sinclair'],
  ['Cambridge','MIT','infinite tennis'],
+ ['Cambridge','Kendall Square','brothers'],
  ['Boston','Back Bay','dunkin pru backbay library'],
  ['Boston','Beacon Hill','pub'],
  ['Boston','Downtown','brattle quincy'],
@@ -23,6 +24,7 @@ const areas=[
 // Search activity names as well as signs and addresses. The secondary
 // counters and gates belong to their main venue's entry in the book.
 const also={
+ brothers:'brother market brothers marketplace groceries supermarket grocery store flowers cafe bakery self checkout one broadway kendall mit main street',
  phoenix:'phoenix landing irish pub liverpool reds soccer football match penalties goalkeeper DJ club night breakfast kitchen Guinness',
  sojuba:'soju ba Korean wings kpop fenway neon couch pour drinks soda sports bar tteokbokki corn cheese',
  manray:'man ray darkwave dance dominion goth dancing mirror memory rhythm club crypt heroes night life DJ music',

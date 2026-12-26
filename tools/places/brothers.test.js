@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {world,canvas} from '../river/map.js'
+import {counterControls,visit} from './counter.js'
+import {brothers} from '../../places/brothers/index.js'
+import {basket,departments,money} from '../../places/brothers/basket.js'
 import {plan,brothersLot,door,patio} from '../../places/brothers/plan.js'
 import {brothersFront} from '../../places/brothers/front.js'
 import {host} from '../../places/entry.js'
@@ -59,3 +62,102 @@ root.traverse(o=>{
 })
 assert(triangles>0&&triangles<55000,'front geometry budget')
 console.log('One Broadway · two survey cuts, original tower and neighbors, clear walk and '+triangles+' street triangles')
+
+// Check the model through the same action, camera and keyboard interfaces
+// used by the game, including a partially scanned basket and a second visit.
+counterControls()
+const {v,room,open,close,press,step}=visit(brothers)
+let destination
+v.walk=id=>{destination=id;close()}
+v.done=close
+v.current=false
+v.g.onFoot=null
+room.step(.02,0,4)
+assert(!v.group.visible&&v.group.children.length===0,'room built for a car')
+v.g.onFoot=plan.entrance
+room.step(.02,.02,1)
+assert(v.group.visible)
+v.current=true
+room.enter()
+const read=node=>[node.textContent,...node.children.map(read)].join(' ')
+const screen=()=>read(v.ui.layer)
+function start(id){
+ v.ui.layer.replaceChildren()
+ return open(id)
+}
+const register=v.group.getObjectByName('FastLane · register 5')
+start('checkout')
+assert.match(screen(),/basket is empty/)
+press('Space')
+assert.equal(destination,'produce')
+assert(!register.visible)
+const add=start('produce')
+press('Digit1')
+assert.match(screen(),/Added Honeycrisp/)
+add.key('Digit1',true)
+assert.match(screen(),/1 item in basket/)
+press('Digit1')
+assert.match(screen(),/Removed Honeycrisp/)
+press('Digit2')
+start('bakery')
+press('Digit2')
+assert.match(screen(),/2 items in basket\s+\$6\.94/)
+press('Digit4')
+assert.equal(destination,'checkout')
+start('checkout')
+assert(register.visible)
+press('Space')
+assert.match(screen(),/1 of 2 scanned/)
+assert.match(screen(),/Scanned\s+\$1\.99/)
+assert.equal(v.stamps,0)
+close()
+assert(!register.visible)
+start('checkout')
+press('Digit1')
+assert.match(screen(),/Take bag/)
+assert.equal(v.stamps,0)
+press('Space')
+assert.match(screen(),/All bagged/)
+assert.match(screen(),/Total\s+\$6\.94/)
+press('Space')
+assert.equal(destination,'cafe')
+assert.equal(v.stamps,1)
+for(const name of ['mural','cafe']){
+ start(name)
+ for(let i=0;i<3;i++){press('Space');step()}
+}
+start('checkout')
+assert.match(screen(),/All bagged/)
+start('pantry')
+press('Digit2')
+start('checkout')
+assert.match(screen(),/0 of 1 scanned/)
+room.leave()
+assert(!register.visible)
+room.enter()
+start('checkout')
+assert.match(screen(),/basket is empty/)
+close()
+v.current=false
+v.g.onFoot=null
+room.step(.03,v.time,3)
+assert(!v.group.visible)
+room.dispose()
+
+const full=basket(),goods=Object.values(departments).flat()
+for(const item of goods)full.toggle(item)
+assert.equal(full.size,15)
+assert.equal(full.bag(),undefined)
+full.scan()
+full.toggle(goods[1])
+assert.equal(full.count,0)
+full.toggle(goods[1])
+const sum=full.list.reduce((s,item)=>s+item[1],0)
+for(const item of full.list)assert.equal(full.scan(),item)
+assert.equal(full.scan(),undefined)
+assert.equal(full.bag().sum,sum)
+assert.equal(full.bag(),undefined)
+full.reset()
+assert.equal(full.receipt,null)
+assert.equal(full.size,0)
+console.log('Brothers · on-foot loading, eight activities, 15 products, a '+money(sum)+' basket and a return visit')

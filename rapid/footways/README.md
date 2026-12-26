@@ -1,6 +1,6 @@
 # T stations and bus stops to public doors
 
-These desktop walks cover all 28 Places. Fenway Gate A and Ross Way have their own targets, bringing the total to 30. There are 44 approaches from rail and 11 from buses. These are routes in the game only.
+These desktop walks cover all 29 Places. Fenway Gate A and Ross Way have their own targets, bringing the total to 31. There are 46 approaches from rail and 11 from buses. These are routes in the game only.
 
 ## Rail
 
@@ -11,7 +11,7 @@ These desktop walks cover all 28 Places. Fenway Gate A and Ross Way have their o
 | Harvard | Red | square | Hong Kong, BerryLine |
 | Central | Red | ibmass / obmass | Dunkin’, ManRay, Tasty Burger |
 | Central | Red | pearl / essex | 5 Spices House, The Phoenix Landing |
-| Kendall/MIT | Red | sbmain / nbmain | MIT Infinite Corridor, MIT Club Tennis |
+| Kendall/MIT | Red | sbmain / nbmain | MIT Infinite Corridor, MIT Club Tennis, Brothers Marketplace |
 | Charles/MGH | Red | main | Beacon Hill Pub |
 | Downtown Crossing | Red, Orange | temple | Brattle Book Shop |
 | Copley | Green | church / bpl | Boston Public Library, both Boylston Dunkin’ locations |
@@ -56,4 +56,4 @@ node rapid/footways/byBus.test.js
 node rapid/outing/outing.test.js
 ```
 
-The first suite builds the street and station scene, checks 108 platform and branch combinations and samples 14.5 km of paths at intervals no larger than 36 mm. It checks parked cars, fixtures, doors, collision margins, tracks, highways, grade changes, water and crossing paint. Of 106 curb pairs, 102 are marked. The other four are the same short Reif Innovation Corridor driveway on the MIT walks. It also follows every route through that scene at 7 and 12 Hz. The bus suite uses the same scene with stopped buses, every upstream parking location and 13 marked crossings. The outing suite tests the planner and guidance through 144 Hz.
+The first suite builds the street and station scene, checks 114 platform and branch combinations and samples 15.3 km of paths at intervals no larger than 36 mm. It checks parked cars, fixtures, doors, collision margins, tracks, highways, grade changes, water and crossing paint. Of 111 curb pairs, 107 are marked. The other four are the same short Reif Innovation Corridor driveway on the MIT walks. It also follows every route through that scene at 7 and 12 Hz. The bus suite uses the same scene with stopped buses, every upstream parking location and 13 marked crossings. The outing suite tests the planner and guidance through 144 Hz.

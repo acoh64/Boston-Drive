@@ -15,6 +15,11 @@ const linde=[-151790,-56830,-151710,-56530,-153770,-55430,-153030,-53890,-152710
 const sbmain=[-92112,-92537,-96962,-93187,-98787,-93212,-98962,-93187,-100012,-93312,-106162,-94062,-107587,-94112,-107712,-93862]
 const nbmain=[-92262,-95037,-105087,-96087,-106787,-96437,-107037,-94187,-107612,-94087]
 
+// Join the north sidewalk of Main St, cross to the traffic island,
+// then cross Broadway and follow the angled glass to the market.
+const oneBroadway=[-90825,-94425,-90275,-94575,-83700,-94225,-81975,-93825,-81550,-93575,-80775,-93550,-80225,-93775,
+ -79650,-92875,-77000,-94025,-76650,-94525,-75350,-96350,-72650,-94850,-68650,-92475,-68331,-92517]
+
 // Temple Place to Washington, then stay on the north side of West St.
 const temple=[110214,-10311,110457,-10137,112222,-8751,111287,-7326,109102,-4655,109014,-4698,105818,-6879]
 export const paths=[
@@ -50,6 +55,8 @@ export const paths=[
  ['ross','kencl','green','elevator948',0,[...kenmore,-192230,91250,-190970,94510,-190990,94710,-192030,95090,-191970,95230,-191670,96050,-193570,96910,-197710,98330,-198450,98630,-199370,98990,-198883,100958],[...ballpark,[33,'Jersey Street'],[35,'Van Ness Street'],[39,'Richard B. Ross Way']]],
  ['sojuba','kencl','green','elevator948',0,[...kenmore,-192230,91250,-190870,94770,-190870,94810,-190490,95850,-180330,92310,-171270,89050,-170690,89210,-169930,92390,-168390,96530,-168390,96710,-174410,98570,-174461,98588],[...ballpark,[33,'Van Ness Street']]],
  // Kendall/MIT
+ ['brothers','knncl','red','sbmain',1,[-92112,-92537,-91800,-92525,-91000,-92775,...oneBroadway],[[2,'Main Street'],[9,'Main Street'],[12,'Broadway']]],
+ ['brothers','knncl','red','nbmain',-1,[-92262,-95037,...oneBroadway],[[7,'Main Street'],[10,'Broadway']]],
  ['infinite','knncl','red','sbmain',1,[...sbmain,...vassar,-151787,-56837,-151637,-56812],[[3,'Deacon Street'],[8,'Ames Street'],[13,'Vassar Street'],[22,'Vassar Street'],[27,'Reif Innovation Corridor',0]]],
  ['infinite','knncl','red','nbmain',-1,[...nbmain,...vassar,-151787,-56837,-151637,-56812],[[2,'Main Street'],[5,'Ames Street'],[10,'Vassar Street'],[19,'Vassar Street'],[24,'Reif Innovation Corridor',0]]],
  // Kendall/MIT · tennis

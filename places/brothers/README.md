@@ -2,6 +2,14 @@
 
 The shop at 1 Broadway faces the bend into Main Street. The city's survey mesh still owns the office tower, neighboring businesses and distant silhouette. Two cuts in its ground floor meet at the corner. The short east wall and longer angled west wall share the same datum, inside and out.
 
+## Try it on desktop
+
+Open [the entrance](../../dist/index.html#enter=brothers/street) and press **E**. Walk with **WASD** and drag to look around. **C** changes the camera. The numbered buttons walk to eight stops in the store. You can also [walk from Kendall/MIT](../../dist/index.html#walkto=brothers) or [take the Red Line from Central](../../dist/index.html#transit=brothers/cntsq).
+
+- Pick **1** for flowers, **2** for produce, **3** for the bakery, **4** for the grocery aisle or **5** for prepared foods. Choose an item to add it. Choose it again to put it back. **Esc** steps away with your basket.
+- Try **6** for a close look at the mural. At **7**, tap **Space** once per item at register 5, then choose **Take bag** to earn a completion stamp. **8** takes you to a window seat overlooking Main Street.
+- Use the street exit to leave. The basket and receipt clear when you leave. They stay in memory only and do not affect your score elsewhere.
+
 ## Visual references
 
 Viewed December 25, 2026. These links are for comparison. Street View may change its default panorama.

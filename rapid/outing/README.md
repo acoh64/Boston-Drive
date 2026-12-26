@@ -1,9 +1,11 @@
 # From a station or bus stop to a door
 
-Press **L** in free drive. A picture takes you straight inside. **Drive** gives the Highlander a route. **Transit** opens the rail planner at a nearby station. A **Bus** button starts a short ride at an earlier stop on the selected line. The list covers 28 Places and also offers separate train destinations for Fenway Gate A and Ross Way.
+Press **L** in free drive. A picture takes you straight inside. **Drive** gives the Highlander a route. **Transit** opens the rail planner at a nearby station. A **Bus** button starts a short ride at an earlier stop on the selected line. The list covers 29 Places and also offers separate train destinations for Fenway Gate A and Ross Way.
 
 | Example | URL fragment |
 | --- | --- |
+| Take the Red Line from Central to Brothers Marketplace | `#transit=brothers/cntsq` |
+| Walk from Kendall/MIT to the market | `#walkto=brothers` |
 | Take the Red Line from Kendall/MIT to ManRay | `#transit=manray/knncl` |
 | Take the Red Line to the Brattle Book Shop via Downtown Crossing | `#transit=brattle/harsq` |
 | Head from Davis Square to BerryLine | `#transit=berry/davis` |

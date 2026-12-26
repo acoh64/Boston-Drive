@@ -3,8 +3,11 @@ import {guidebook,selectStops,distanceAway} from '../../places/guide.js'
 import {venues} from '../../places/index.js'
 const book=guidebook(venues)
 const find=(search,options={})=>selectStops(book,{...options,search}).map(r=>r.q.id)
-assert.equal(book.length,28)
-assert.equal(new Set(book.map(q=>q.q.id)).size,28)
+assert.equal(book.length,29)
+assert.equal(new Set(book.map(q=>q.q.id)).size,29)
+for(const term of ['Brothers','Brother Market','Kendall Square','1 Broadway','groceries','supermarket']){
+ assert.deepEqual(find(term,{city:'Cambridge'}),['brothers'])
+}
 for(const term of ['Brattle','9 West Street','rare books','book lot','downtown crossing bookstore'])assert.deepEqual(find(term),['brattle'])
 for(const {q,city,caption} of book){
  assert(caption)
@@ -32,4 +35,4 @@ for(const term of ["sojuba","1265 Boylston","tower pour"])assert.deepEqual(find(
 for(const term of ["phoenix landing","512 Mass Ave","penalties"])assert.deepEqual(find(term),['phoenix'])
 assert.equal(distanceAway(0),'Here')
 assert.equal(distanceAway(1609.34),'1.0 mi')
-console.log('Places · 28 destinations with address, activity, city and proximity filters')
+console.log('Places · '+book.length+' destinations with address, activity, city and proximity filters')
