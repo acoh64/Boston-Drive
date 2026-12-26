@@ -10,6 +10,20 @@ Open [the entrance](../../dist/index.html#enter=brothers/street) and press **E**
 - Try **6** for a close look at the mural. At **7**, tap **Space** once per item at register 5, then choose **Take bag** to earn the **Checked out** stamp. **8** takes you to a window seat overlooking Main Street.
 - Use the street exit to leave. The basket and receipt clear when you leave. They stay in memory only and do not affect your score elsewhere.
 
+## In-game views
+
+Both views across the street use the same camera, field of view and time of day. Select a frame to see it at full size.
+
+| Previous storefront | New frontage at 1 Broadway |
+| --- | --- |
+| [![The earlier shop front behind the railing](review/before.jpg)](review/before.jpg) | [![The rebuilt frontage and entrance at the bend](review/broadway.jpg)](review/broadway.jpg) |
+| **Produce by the windows** | **Bakery and café** |
+| [![Produce tables and the cooler](review/produce.jpg)](review/produce.jpg) | [![The pastry case, service counter and café tables](review/cafe.jpg)](review/cafe.jpg) |
+| **The Cambridge mural** | **Main Street after dark** |
+| [![Nine self-checkouts and the river illustration](review/mural.jpg)](review/mural.jpg) | [![Flower stand and illuminated sign seen through the glass](review/night.jpg)](review/night.jpg) |
+
+These are screenshots of Boston Drive. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [project notices](../../NOTICE.md) cover other credits and asset terms. The review images stay out of the playable download.
+
 ## Visual references
 
 Viewed December 25, 2026. These links are for comparison. Street View may change its default panorama.
