@@ -1,9 +1,10 @@
+import {staticGeometry} from '../../staticBuffers.js'
 import {fitout} from '../fitout.js'
 import {footfall} from '../footfall.js'
 import {plan,bounds,door} from './plan.js'
 import {roomShell} from './room.js'
 import {produce,stillLife} from './produce.js'
-import {groceries} from './grocery.js'
+import {groceries,displays} from './grocery.js'
 import {kitchen} from './kitchen.js'
 import {checkout} from './lanes.js'
 import {basket} from './basket.js'
@@ -48,8 +49,14 @@ function model(v){
    groceries(kit)
    kitchen(kit,fruit)
    produce(kit,fruit)
+   displays(kit)
    fruit.finish()
    kit.finishUp('Brothers · market hall')
+   kit.B.clear()
+   kit.G.clear()
+   // The floor plan owns collisions. Only the fixed displays and their
+   // lettering can release CPU geometry after their first GPU upload.
+   for(const m of v.group.children)if(m.isMesh&&!m.isInstancedMesh)staticGeometry(m.geometry)
    crowd=shoppers(v)
    till=register(v.group)
    v.group.updateMatrixWorld(true)

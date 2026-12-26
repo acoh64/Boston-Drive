@@ -119,6 +119,84 @@ function aisle(K,x,i){
   for(const j of [-1,1])a.beam([j*.552,3.124,0],[j*.552,4.51,0],.008,iron)
  }
 }
+// Follow the slanted rear partition under the raised lettering. These
+// low cabinets fill the otherwise empty return beside the drinks case.
+function dryGoods(K,west){
+ const {shadow,art,B}=K
+ for(let i=0;i<3;i++){
+  const a=(i-1)*2.34
+  const [x,,z]=west.p(a,0,.563)
+  shadow(x,-z,2.59,1.198,.719,.217)
+  west.block(a,.026,.567,2.33,.874,1.003,walnut,M.oak)
+  west.block(a,.692,.645,2.327,.19,1.02,iron,M.steel)
+  for(const edge of [-1,1])west.block(a+edge*1.142,.854,.637,.04,.419,.965,oak,M.oak)
+  for(let row=0;row<2;row++){
+   const y=1.061-row*.178,b=.456+row*.476
+   west.block(a,y-.179,b,2.297,.165,.49,iron)
+   west.block(a,y-.01,b+.241,2.341,.066,.041,chrome,M.steel)
+   for(let j=0;j<11;j++){
+    const idx=[0,4,6,15,12,1][2*i+row],q=goods[idx],ink=parseInt(q[2].slice(1),16)
+    if((j*2+i+row)%14===5)continue
+    const p=a+(j-5)*.2
+    west.block(p,y,b,.191,.311,.303,ink,M.paint)
+    pack(art,idx)(west,p,y+.052,b+.154,.187,.247)
+   }
+  }
+ }
+ // Painted steel stock doors with bump plates and small portholes.
+ const q=B.frame(-13.029,-31.14,.978,.21)
+ for(const s of [-1,1]){
+  const a=-6.038+s*.548
+  q.block(a,0,.102,1.099,2.47,.138,ash,M.steel)
+  q.block(a,.02,.193,1.054,2.409,.048,steel,M.steel)
+  q.block(a,.081,.226,.974,.707,.043,ash,M.steel)
+  q.block(a,1.327,.222,.524,.563,.042,black)
+  q.block(a,1.358,.246,.451,.495,.03,0x33413a,M.enamel)
+  q.block(a-.283*s,.92,.255,.079,.327,.039,chrome,M.steel)
+ }
+ lettering(art,'STAFF ONLY',161,31,'#353731')(q,-6.027,2.543,.183,1.239,.206)
+}
+
+// The café backs onto the main aisle. Model the dispensers, handles
+// and folded kraft bags in place of another flat run of wood paneling.
+function roaster(K){
+ const {B,art,shadow}=K
+ const q=B.frame(10.366,-9.207,-1,0)
+ shadow(10.35,9.457,8.85,.714,.643,.255)
+ q.block(0,.03,.194,8.717,.93,.431,0x68442e,M.oak)
+ q.block(0,.93,.219,8.773,.053,.496,chrome,M.steel)
+ for(let j=-4;j<=4;j++)q.block(j*.923,.067,.418,.895,.791,.018,walnut,M.oak)
+ const face=pack(art,3)
+ const name=lettering(art,'L O C A L    R O A S T',393,57,'#fff6db')
+ q.block(0,2.752,0,8.812,.411,.183,iron)
+ name(q,0,2.838,.097,3.743,.244)
+ for(let i=-3;i<=3;i++){
+  const a=i*.509
+  const col=[0x69432f,0x533122,0x422820,0x6e4d34][(i+3)%4]
+  q.lathe(a,.18,[[.048,1.316],[.068,1.461],[.172,1.594,chrome],[.204,1.66],[.204,2.427,col],
+   [.223,2.428,steel],[.22,2.483],[0,2.486]],steel,11,M.steel)
+  q.block(a,1.366,.301,.057,.056,.33,chrome,M.steel)
+  q.block(a,1.343,.467,.171,.092,.056,black)
+  q.block(a,1.794,.375,.26,.298,.027,0x385551,M.enamel)
+  face(q,a,1.812,.391,.211,.257)
+  q.block(a,1.002,.245,.375,.021,.373,ash,M.steel)
+ }
+ for(const s of [-1,1])for(let j=0;j<3;j++){
+  const x=s*3.145,y=.998+j*.513
+  q.block(x,y,.238,2.244,.038,.474,iron)
+  for(let i=-4;i<=4;i++){
+   if((i+4+2*j+s)%14===2)continue
+   const a=x+i*.236
+   q.block(a,y+.039,.225,.209,.351,.286,0xd6b489,M.felt)
+   q.block(a,y+.388,.235,.224,.018,.056,0x916240)
+   face(q,a,y+.098,.369,.158,.227)
+  }
+ }
+}
+export function displays(K){
+ dryGoods(K,K.B.frame(-14.571,-31.471,.978,.21))
+ roaster(K)
+}
 function chiller(K,x,d,u,v,n,name){
  const {B,G,art}=K,f=B.frame(x,-d,u,v),g=G.frame(x,-d,u,v)
  f.block(0,.061,-.72,n*1.36+.2,2.474,1.42,ash,M.steel)
@@ -146,7 +224,7 @@ export function groceries(K){
  chiller(K,-7.61,27.767,1,0,4,'D A I R Y')
  chiller(K,-19.417,23.94,0,-1,5,'C O L D   D R I N K S')
  const west=K.B.frame(-14.571,-31.471,.978,.21)
- // Back wall stencil, dry goods on low end displays and a local producer board.
+ // Stencil above the low end displays.
  for(const [i,s] of ['BOXED','BAGGED','BOTTLED'].entries()){
   lettering(K.art,s,313,64,charcoal)(west,0,3.128-.651*i,.22,3.69,.663)
  }

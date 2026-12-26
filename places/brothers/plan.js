@@ -16,7 +16,7 @@ export const lanes=Array.from({length:9},(_,i)=>9.62+i*1.22)
 export const columns=[[-14.85,7.36],[-.78,8.03],[14.48,7.64],[-15.22,19.2],[.77,18.47],[14.46,19.29]]
 export const counters=[
  [-2.16,3.86,4.31,1.67], // cut flowers
- [10.31,7.72,9.83,3.39], // bakery and coffee
+ [10.31,7.898,9.83,3.746], // bakery and coffee
  [-1.92,17.85,2.16,5.27],[3.25,17.85,1.83,5.27], // hot bar, salad
  [14.05,15.01,2.35,6.47], // staffed checkouts
  [20.81,14.54,2.61,11.49], // FastLane

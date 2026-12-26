@@ -85,7 +85,7 @@ function totes(K){
 export function checkout(K){
  const {B,art,shadow}=K
  const wall=B.frame(22.177,-14.59,0,1)
- art.plate('Cambridge',1784,526,cambridge)(wall,0,.205,0,13.88,3.705)
+ art.plate('Cambridge',1784,526,cambridge)(wall,0,1.016,0,13.88,2.883)
  const base=art.plate('hexagons',348,128,(c,w,h)=>{
   rect(c,0,0,w,h,'#d4d8d4')
   for(let i=0;i<23;i++)for(let j=0;j<8;j++){
@@ -95,7 +95,7 @@ export function checkout(K){
    c.closePath();c.fill()
   }
  })
- for(let i=0;i<4;i++)base(wall,(i-1.5)*3.426,.12,.156,3.423,1.17)
+ for(let i=0;i<4;i++)base(wall,(i-1.5)*3.426,.12,.156,3.423,.994)
  for(const [i,d] of lanes.entries()){
   const q=B.frame(20.405,-d,0,1)
   till(q,art,i+1)

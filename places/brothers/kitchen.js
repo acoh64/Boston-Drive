@@ -159,7 +159,16 @@ function seating(K){
   f.lathe(x,z,[[.319,.012],[.298,.048],[.067,.073],[.061,.739]],iron,10,M.steel)
   f.block(x,.819,z-.348,.178,.151,.166,ash,M.steel)
   f.block(x,.959,z-.348,.134,.036,.072,white)
-  f.lathe(x,z+.145,[[.058,.82],[.081,.991],[.09,.998],[0,1.016,iron]],white,9)
+  // Rolled paper rim, printed sleeve and raised travel lid. The guest
+  // seated to the right sees the same mark as the pastry counter.
+  f.lathe(x,z+.145,[[.052,.818],[.052,.832],[.072,.991],[.076,.993],[.076,.998]],white,19)
+  f.lathe(x,z+.145,[[.062,.856],[.073,.952],[.068,.955]],0xad7341,19,M.felt)
+  f.lathe(x,z+.145,[[.078,.99],[.078,.999],[.072,1.001],[.07,1.013],[.064,1.018],
+   [.056,1.018],[.053,1.008],[0,1.008]],iron,19,M.enamel)
+  f.block(x+.057,1.017,z+.164,.007,.002,.021,black)
+  const cup=B.frame(x,z+.145,.176,-.984)
+  cup.block(0,.88,.066,.089,.041,.012,iron)
+  lettering(art,'BROTHERS',136,35,'#ffffe5')(cup,0,.89,.073,.079,.019)
   globe(f,x,z,2.751,.166,3.61)
   for(const s of [-1,1]){
    const q=B.frame(x+.776*s,z,0,s)

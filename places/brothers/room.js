@@ -126,7 +126,10 @@ export function sign(K,f,x,z,y,label,width,mesh=false){
   for(let a=x-width*.47;a<x+width*.49;a+=.11)f.block(a,y,z+.046,.009,h,.011,ash)
   for(let j=0;j<6;j++)f.block(x,y+.097+j*.104,z+.046,width,.009,.011,ash)
  }
- lettering(K.art,label,360,61,mesh?lime:charcoal)(f,x,y+.073,z+.079,width-.262,h-.146)
+ const text=lettering(K.art,label,360,61,mesh?lime:charcoal)
+ text(f,x,y+.073,z+.079,width-.262,h-.146)
+ const p=(u,v)=>f.p(x+u*(width*.5-.131),y+.073+v*(h-.146),z-.048)
+ text.face([p(1,0),p(-1,0),p(-1,1),p(1,1)])
 }
 export function roomShell(K){
  floor(K)

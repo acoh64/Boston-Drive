@@ -351,5 +351,11 @@ export function batch(T,material,wrap=false){
   const m=new T.Mesh(g,material);m.receiveShadow=m.castShadow=true;m.name=name
   return m
  }
- return {poly,frame,mesh}
+ // Mesh construction copies these staging arrays into typed attributes.
+ // A room that retains its builder for reflections can release them early.
+ function clear(){
+  pos.length=uv.length=tags.length=col.length=index.length=0
+  cache.clear()
+ }
+ return {poly,frame,mesh,clear}
 }

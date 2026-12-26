@@ -94,10 +94,10 @@ export function cambridge(c,width,height){
   path([x+4,442,x-19,449,x-47,475],gray,4)
  }
  path([540,454,690,462,1093,458,1185,451,1110,470,623,475,540,454],dark,3,celery)
- brush('Cambridge',861,190,154,665,dark)
+ brush('Cambridge',861,191,134,665,dark)
  path([545,273,676,250,891,244,1129,216],leaf,7)
  condensed(c,'B R O T H E R S',841,51,355,52,dark)
- condensed(c,'M A R K E T P L A C E',841,104,361,25,leaf)
+ condensed(c,'M A R K E T P L A C E',841,101,361,23,leaf)
  for(const x of [471,1216]){
   circle(x,97,62,dark,4,paper);circle(x,97,55,leaf,4)
   if(x<500){

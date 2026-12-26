@@ -11,9 +11,13 @@ const {PI,cos,sin}=Math
 // Bake contact falloff and the cool rim from the overhead fixtures into
 // the unit shape so they keep their color when the exterior goes dark.
 export function stillLife(group){
- const rows=[]
+ // Cull by counter instead of pushing every fruit and flower through
+ // the GPU while the camera is facing a single shelf or looking outside.
+ const bins=new Map()
  function piece(x,y,z,w,h,b,col,angle=0,lean=0){
-  rows.push([x,y,z,w,h,b,col,angle,lean])
+  const key=Math.floor((x+4.72)/8)*8+Math.floor(-z/9.37)
+  if(!bins.has(key))bins.set(key,[])
+  bins.get(key).push([x,y,z,w,h,b,col,angle,lean])
  }
  function finish(){
   const unit=new T.SphereGeometry(1,8,5),norm=unit.getAttribute('normal')
@@ -25,17 +29,21 @@ export function stillLife(group){
    light.push(base,base*.977,base*.904)
   }
   unit.setAttribute('color',new T.Float32BufferAttribute(light,3))
-  const mesh=new T.InstancedMesh(unit,new T.MeshBasicMaterial({vertexColors:true}),rows.length)
+  const material=new T.MeshBasicMaterial({vertexColors:true})
   const o=new T.Object3D(),tone=new T.Color()
-  let i=0
-  for(const [x,y,z,w,h,b,col,angle,lean] of rows){
-   o.position.set(x,y,z);o.scale.set(w,h,b);o.rotation.set(0,angle,lean,'YXZ');o.updateMatrix()
-   mesh.setMatrixAt(i,o.matrix)
-   mesh.setColorAt(i,tone.setHex(col));i++
+  for(const rows of bins.values()){
+   const mesh=new T.InstancedMesh(unit,material,rows.length)
+   let i=0
+   for(const [x,y,z,w,h,b,col,angle,lean] of rows){
+    o.position.set(x,y,z);o.scale.set(w,h,b);o.rotation.set(0,angle,lean,'YXZ');o.updateMatrix()
+    mesh.setMatrixAt(i,o.matrix)
+    mesh.setColorAt(i,tone.setHex(col));i++
+   }
+   mesh.name='Brothers · fruit, cut flowers and kitchen displays'
+   mesh.computeBoundingSphere()
+   group.add(mesh)
   }
-  mesh.name='Brothers · fruit, cut flowers and kitchen displays'
-  mesh.computeBoundingSphere()
-  group.add(mesh)
+  bins.clear()
  }
  return {piece,finish}
 }
@@ -150,6 +158,51 @@ function flowers(K,piece,rand){
   }
  }
 }
+// The west wall is angled to follow the public side of the store. Put
+// every vegetable in the frame of its tray, including the lifted leaves.
+function greens(K,piece,rand){
+ const {B,art,shadow}=K
+ const q=B.frame(-24.06,-15.61,.221,-.975)
+ q.block(0,.016,.46,8.736,2.496,.828,iron)
+ q.block(0,.2,.766,8.711,.243,.924,ash,M.steel)
+ q.block(0,.417,.449,8.612,1.745,.997,black)
+ q.block(0,2.08,.594,8.814,.439,1.31,walnut,M.oak)
+ q.block(0,2.143,1.265,8.723,.292,.052,black)
+ q.block(0,2.042,1.116,8.58,.039,.242,0xfffcde,M.bulb)
+ for(const s of [-1,1])q.block(4.36*s,.04,.674,.077,2.337,1.322,steel,M.steel)
+ lettering(art,'O R G A N I C   G R E E N S',435,49,'#f2f0d7')(q,0,2.189,1.297,3.637,.188)
+ const rows=[
+  [0x5a882e,0x7aaa43],[0x819a26,0xb5c75c],[0x39622c,0x224a37],
+  [0x6d2a39,0x833745],[0x4b842d,0x8eb553],[0x1b442a,0x39783c]
+ ]
+ const price=art.plate('green tag',83,36,(c,w,h)=>{
+  rect(c,0,0,w,h,'#f6f3dc')
+  rect(c,0,0,15,h,'#b7cf49')
+  ink(c,'$2.99',47,18,22,56,charcoal)
+ })
+ for(let i=0;i<6;i++){
+  const a=(i-2.5)*1.416
+  const [x,,z]=q.p(a,0,.721)
+  shadow(x,-z,1.492,1.483,.56,.29)
+  for(let tier=0;tier<4;tier++){
+   const y=.439+tier*.386,b=1.339-.079*tier
+   const colors=rows[(i+tier*2)%6]
+   q.block(a,y,b-.152,1.413,.056,.43,ash,M.steel)
+   q.block(a,y+.034,b+.026,1.413,.109,.071,iron)
+   q.block(a,y+.041,b-.182,1.346,.168,.292,colors[0])
+   price(q,a,y+.043,b+.064,.21,.091)
+   for(let j=0;j<6;j++){
+    const X=a+(j-2.5)*.229,Y=y+.218+rand()*.041
+    const [xx,,zz]=q.p(X,Y,b-.069)
+    piece(xx,Y,zz,.121,.109,.128,colors[j%2],rand()*3)
+    for(const s of [-1,1]){
+     const [vx,,vz]=q.p(X+s*.055,Y,b+.04)
+     piece(vx,Y+.013,vz,.073,.103,.053,colors[+(rand()>.5)],1.34,s*(.37+rand()*.453))
+    }
+   }
+  }
+ }
+}
 export function produce(K,fruit){
  const rand=random(454),piece=fruit.piece
  flowers(K,piece,rand)
@@ -158,6 +211,7 @@ export function produce(K,fruit){
  sign(K,f,-8.74,-8.22,2.591,'FRESH PRODUCE',3.746,true)
  sign(K,f,-12.36,-12.844,2.493,'EAT DRINK, GO BANANAS',4.679)
  sign(K,f,-2.32,-4.81,2.103,'FLORAL',1.976,true)
+ greens(K,piece,rand)
  const row=B.frame(-18.19,-10.6)
  row.block(0,.043,0,5.802,.696,1.236,iron)
  row.block(0,.737,0,5.87,.061,1.34,walnut,M.oak)
