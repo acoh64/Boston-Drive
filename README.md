@@ -24,7 +24,7 @@ Drive a 2004 Toyota Highlander through Boston, Cambridge, and Somerville. Park i
 
 ## Play on desktop
 
-Boston Drive is a single-player 3D game with 20 challenges, 29 Places, and 64 T stations. You can also [run it locally](#run-locally) or [make an offline copy](#make-an-offline-copy). The game, garage and trailer player use [Boston Drive Pennant](tools/lettering/README.md) for headlines and scoreboard numbers. Short directions and longer instructions use Barlow.
+Boston Drive is a single-player 3D game with 20 challenges, 29 Places, and 64 T stations. You can use the [original game link](https://boston-drive.aecohen.chatgpt.site/), [run it locally](#run-locally) or [make an offline copy](#make-an-offline-copy). The game, garage and trailer player use [Boston Drive Pennant](tools/lettering/README.md) for headlines and scoreboard numbers. Short directions and longer instructions use Barlow.
 
 ### Boston Common and controls
 

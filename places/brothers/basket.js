@@ -1,4 +1,4 @@
-// Prices are game cents. Membership is bounded to one of each item and
+// Prices are game cents. The basket holds one of each product and
 // disappears at the door. Reopening a partly scanned basket resumes it.
 export const departments={
  flowers:[['Sunflowers',699],['Pink tulips',849],['Market bouquet',1299]],

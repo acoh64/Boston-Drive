@@ -88,6 +88,18 @@ function start(id){
  v.ui.layer.replaceChildren()
  return open(id)
 }
+const fixed=v.group.children.filter(m=>m.isMesh&&!m.isInstancedMesh)
+assert.equal(fixed.filter(m=>m.material?.map?.image.width===2048).length,1,'multiple 2048 px lettering sheets')
+let budget=0
+for(const {geometry} of fixed){
+ budget+=geometry.index.count/3
+ for(const a of Object.values(geometry.attributes))assert(a.array.every(Number.isFinite))
+}
+assert(budget>0&&budget<210000,'hall geometry budget')
+const bins=v.group.children.filter(m=>m.isInstancedMesh&&m.name.includes('fruit, cut flowers'))
+assert(bins.length>1&&bins.length<=19)
+assert.equal(new Set(bins.map(m=>m.geometry)).size,1)
+assert(bins.reduce((s,m)=>s+m.count,0)<7000)
 const register=v.group.getObjectByName('FastLane · register 5')
 start('checkout')
 assert.match(screen(),/basket is empty/)
@@ -145,6 +157,30 @@ v.current=false
 v.g.onFoot=null
 room.step(.03,v.time,3)
 assert(!v.group.visible)
+// Exercise the physical props for every choice and their motion into the bag.
+v.current=true
+room.enter()
+for(const dept of Object.keys(departments)){
+ start(dept)
+ for(let n=1;n<=3;n++)press('Digit'+n)
+}
+start('checkout')
+for(const [product] of Object.values(departments).flat()){
+ const item=register.getObjectByName(product)?.parent
+ assert(item?.visible,'Missing product on scanner: '+product)
+ press('Space')
+ for(let frame=0;frame<8;frame++){
+  step(.1)
+  assert(item.position.toArray().every(Number.isFinite))
+  if(frame===3)assert(item.position.y>1.35,'item must clear the bag')
+ }
+ assert(!item.visible)
+}
+assert.match(screen(),/Take bag/)
+press('Space')
+assert.equal(v.stamps,2)
+assert.match(screen(),/Total\s+\$93\.11/)
+close()
 room.dispose()
 
 const full=basket(),goods=Object.values(departments).flat()

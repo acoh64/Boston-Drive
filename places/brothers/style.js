@@ -16,8 +16,9 @@ export const style=`
 .marketStop .slip .primary{margin:0 12px 8px;width:calc(100% - 24px);background:#c7de6d;border-radius:5px}
 .marketStop .slip .primary:hover,.marketStop .slip .primary:focus-visible{background:#aac35d}
 .marketStop .slip footer{padding:6px 16px 13px;font-size:12px;color:#646554}
-.marketStop .slip .lines{font-size:14px;padding:7px 0;list-style:none;margin:0}
+.marketStop .slip .lines{overflow:auto;max-height:clamp(84px,100dvh - 332px,36dvh);font-size:14px;padding:7px 0;list-style:none;margin:0}
 .marketStop .slip .lines li{display:flex;gap:8px;padding:4px 16px}
+.marketStop .slip .lines [aria-current]{background:#ecefda;font-weight:700}
 .marketStop .slip .lines .scanned{color:#405d26}
 @media(max-width:840px){.marketStop .slip{width:min(301px,48vw)}.marketStop .slip button{padding:8px 10px}}
 @media(max-height:540px){.marketStop .slip .cap{padding:8px 15px}.marketStop .slip button{min-height:34px;padding:6px 11px}.marketStop .slip p{margin:7px 13px}}

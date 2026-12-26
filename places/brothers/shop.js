@@ -121,6 +121,7 @@ export function shop(v,id,s,b,till){
    const [text,price]=items[i],scanned=!!receipt||i<b.count
    const row=el(lines,'li',(scanned?'✓  ':'')+text)
    if(scanned)row.className='scanned'
+   else if(i===b.count)row.setAttribute('aria-current','step')
    el(row,'i',money(price))
   }
   total(receipt?'Total':'Scanned',receipt?.sum??b.subtotal)
@@ -138,7 +139,7 @@ export function shop(v,id,s,b,till){
    lane(item,true)
   },null,true)
   button(foot,'Keep exploring',v.done)
-  if(flash)foot.firstChild.scrollIntoView?.({block:'nearest'})
+  if(!receipt&&b.count)lines.children[Math.min(b.count,items.length-1)].scrollIntoView?.({block:'nearest'})
  }
  if(check)lane(b.list[b.count-1])
  else{
